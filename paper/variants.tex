@@ -1,0 +1,207 @@
+\section{Local premises suffice, and exact violations amplify}\label{sec:variants}
+
+First we finish Theorem~B by bounding the number of occurrences
+of each name. We then remove the marginal statements and quantify
+how far a violation can be from the set of laws satisfying the
+target. The latter operation requires a change in the discrete
+proximity assumption.
+
+\subsection{Moving the initial variable along the paths}\label{sec:moving}
+
+\begin{proof}[Proof of \Tref{thm:positive}]
+Corollary~\ref{cor:coincide} gives all assertions except the two
+locality bounds. Replace $L$ by $L_0,\ldots,L_{2m}$, with
+$\alpha=T_{L_0u}$. At each step $1\le h\le2m$ and for $\pi=A,B$ impose
+\[
+                L_h\ind \pi_{h-1}\mid L_{h-1}
+\]
+where $\pi_i$ means $a_i$ or $b_i$, and include the shared first
+instruction only once. For $A$ at all steps and $B$ at $h<2m$
+also impose
+\[
+                        L_h\ind \pi_h\mid \pi_{h-1}.
+\]
+Use $L=L_{2m}$ in~\eqref{eq:probe}. The first instruction transfers
+the map to the old vertex by left multiplication with
+$T_{L_hL_{h-1}}$. The second multiplies on the right by the next
+edge. Write $W_0=I$ and $W_h=T_{L_hL_{h-1}}\cdots T_{L_1L_0}$.
+Induction gives, for each completed prefix,
+\[
+ T_{L_h\pi_h}=W_h\alpha T_{\pi_0\pi_1}\cdots T_{\pi_{h-1}\pi_h}.
+\]
+At $h=2m$ the lower branch has only transferred to $b$, so
+$T_{L_{2m}b}=T_{L_{2m}L_{2m-1}}T_{L_{2m-1}b}$.
+The last edge $bv$ enters through $T_{bZ}$ in~\eqref{eq:probe}.
+Consequently
+\[
+ 0=W_{2m}\alpha P_A\beta,\qquad
+ T_{LZ}=W_{2m}\alpha P_B\beta\gamma .
+\]
+If $F(w)=I$, then $P_A=P_B$ by \Lref{lem:length}, forcing $T_{LZ}=0$
+even for singular $W_{2m}$. Thus a violation still gives a finite
+quotient in which $w$ survives.
+
+Conversely use identity maps of weight one on the successive
+$L$-edges in the unscaled witness. At step $h$ the newly assigned
+pair to $\pi_{h-1}$ has weight $2h$, and the pair to $\pi_h$, when
+needed, has weight $2h+1$. At the end $LR,LZ$ have weights
+$4m+2,4m+3$. No old vertex at a step is a new vertex at the same
+step, by the bipartition. The two paths have disjoint interiors.
+Thus these assignments do not conflict, and the conditional triples
+are distinct since transfer uses two $L$ names and advance uses one.
+The realization proof applies with the new counts.
+
+Place $L_h$ in layer $\lfloor h/2\rfloor$ and $R,Z$ in the last
+layer. In layer order each statement lies in at most three consecutive
+layers of size at most $6f+4$. Thus bandwidth is at most $3(6f+4)-1$.
+Each vertex belongs only to statements using names within this
+fixed distance. Since triples are distinct and the two marginal
+statements occur once each, occurrences are bounded as well.
+\end{proof}
+
+\subsection{All statements may be conditional}
+
+\begin{lemma}[Strict contraction]\label{lem:strict}
+If every pair of distinct variables has full product support in a
+finite law, then $\|T_{ij}\|_{\op}<1$ for $i\ne j$. The same
+conclusion holds for whitened nonsingular Gaussian blocks.
+\end{lemma}
+\begin{proof}
+Conditional expectation is orthogonal projection in the joint
+$L^2$ space. Equality of norms for a nonzero centered function of
+$X_j$ would make it a function of $X_i$ as well. On a full rectangle
+such a function is constant, impossible for a nonzero centered
+function. Compactness of the unit sphere gives strictness, and a
+zero space gives norm zero. For Gaussians the Schur complement
+$I-T_{ji}T_{ij}$ is positive definite by nonsingularity.
+\end{proof}
+
+\begin{proposition}[Single conditioning variable]\label{prop:conditional}
+In the three classes of Theorem~B one may require all premises
+and the target to have one conditioning variable. Premise triples
+remain distinct, and the target shares a triple with one premise.
+\end{proposition}
+\begin{proof}
+Replace $L\ind R$ by three premises on fresh $D,E$ and the old ends.
+\[
+           L\ind R\mid D,\qquad L\ind D\mid E,\qquad L\ind E\mid R .
+\]
+They force $T_{LR}=T_{LR}T_{RE}T_{ED}T_{DR}$. Taking norms and
+applying \Lref{lem:strict} gives $T_{LR}=0$.
+Add a fresh $J$ and $L\ind J\mid Z$, and use target $L\ind Z\mid J$.
+If $L\ind Z$, the new premise gives $L\ind(Z,J)$ by the probability
+chain rule, so the target holds. Conversely the two conditionals imply
+$T_{LZ}=T_{LZ}T_{ZJ}T_{JZ}$, hence $T_{LZ}=0$. Thus the new target
+is equivalent to the old one in the presence of the new premise.
+The cycle would require
+$d_{LR}=d_{LR}+d_{RE}+d_{ED}+d_{DR}$, impossible with positive
+weights. Thus \Pref{prop:matrix} does not apply to this variant.
+Instead, independent fresh variables extend the earlier counterexamples,
+using uniforms in the discrete case and standard blocks in the
+Gaussian case. All new names can be placed in the last layer.
+\end{proof}
+
+\begin{corollary}[Finite searches]\label{cor:search}
+Validity over all strictly positive real tables is co-c.e. and
+undecidable. There is no computable upper bound, as a function of
+a rule, on the largest alphabet needed to witness a failure, even
+for the family of Theorem~B.
+\end{corollary}
+\begin{proof}
+For fixed state counts, normalization, strict positivity, the premises
+and a violated target are a finite Boolean combination of polynomial
+conditions over the rationals. Real quantifier elimination decides
+feasibility~\cite[Ch.~14]{BPR}. Enumerating sizes detects every
+failure, as in the co-c.e.\ argument of Abo Khamis, Kolaitis, Ngo
+and Suciu~\cite[Theorem~8]{AKKNS}, here with strict inequalities
+for the cells. A computable bound would reduce the test to finitely many
+such decisions. This argument also rules out a computable bound for
+rational near-uniform witnesses on the reduced family, since testing
+real positive tables up to such a bound would suffice by the
+coincidence proved above. Real feasibility alone gives no general
+rational feasibility test.
+\end{proof}
+
+\subsection{A gap in the conclusion}
+
+\begin{lemma}[Distance after repetition]\label{lem:affinity}
+Suppose a positive finite law $P$ on $X,Y,Z$ violates $X\ind Y\mid Z$.
+Let $M_z(x,y)=\sqrt{P(x,y\mid z)}$ entrywise and put
+$c=\sum_z P(z)\|M_z\|_{\op}^2$. Then $c<1$, and for every law $Q$
+on the repeated alphabets satisfying $X^r\ind Y^r\mid Z^r$,
+\[
+             \|P^{\otimes r}-Q\|_{\tv}\ \ge\ 1-c^{r/2},
+ \qquad \|P-Q\|_{\tv}:=\tfrac12\sum_x|P(x)-Q(x)|
+\]
+where the last formula defines distance on any common space.
+\end{lemma}
+\begin{proof}
+The Frobenius norm of $M_z$ is one. The operator norm reaches one
+exactly at rank one, by the sum of squared singular values.
+A nonnegative square-root matrix has rank one exactly when its
+probability table is a product, by squaring or taking square roots
+of the factors. Thus at least one positive-mass slice has strict
+inequality, proving $c<1$.
+
+At fixed $z^r$ with positive $Q$-mass the competing conditional
+square root is an outer product of unit vectors. Its inner product
+with $\bigotimes_i M_{z_i}$ is at most $\prod_i\|M_{z_i}\|_{\op}$
+by the singular value decomposition of each factor. The vectors
+may each correlate all $r$ copies. Summing with the marginal factors
+and using Cauchy--Schwarz bounds the total affinity by
+\[
+ \sum_{z^r}\sqrt{Q(z^r)P^{\otimes r}(z^r)}
+                         \prod_i\|M_{z_i}\|_{\op}
+ \ \le\ \left(\sum_{z^r}P^{\otimes r}(z^r)
+                     \prod_i\|M_{z_i}\|_{\op}^2\right)^{1/2}
+ =c^{r/2}.
+\]
+Zero competing masses contribute zero. Total variation equals one
+minus the sum of pointwise minima. Each minimum is at most the
+geometric mean, giving the result.
+\end{proof}
+
+\begin{corollary}[Exact premises]\label{cor:gap}
+Fix $0<\delta<1$. On strictly positive laws with a common unbounded
+alphabet it is undecidable to distinguish validity from the existence
+of a counterexample satisfying every premise exactly whose target
+triple is at total variation distance at least $1-\delta$ from
+every law satisfying the target on that triple. The counterexample
+may be rational with uniform individual marginals.
+\end{corollary}
+\begin{proof}
+Use \Pref{prop:conditional}. Take $r$ independent copies of its
+counterexample and group each name's $r$ entries into a single
+symbol. Products preserve the premises, positivity, rationality
+and uniform marginals. Apply \Lref{lem:affinity} to the target
+marginal with $r$ large enough that $c^{r/2}\le\delta$. The
+reduction only writes the rule, so it needs no estimate of $r$.
+\end{proof}
+
+\begin{proposition}[Limit of the discrete proximity condition]\label{prop:limit}
+In any near-uniform table satisfying the premises for the marginal
+target, let $d=2m+3$ in the original construction and $d=4m+3$ in the
+moving construction. The distance of $(L,Z)$ from its product of
+marginals is at most $\eps^d/2$. With the extra premise $L\ind J\mid Z$,
+the conditional mutual information in nats satisfies
+$I(L;Z\mid J)\le\log(1+\eps^{2d})$.
+\end{proposition}
+\begin{proof}
+Averaging the joint density shows that $|f_{ij}|\le\eps$ for each
+pair. Thus its operator has Hilbert--Schmidt norm at most $\eps$,
+since the squared norm is the uniform mean of $f_{ij}^2$. The
+product for $T_{LZ}$ has $d$ factors. Submultiplicativity gives
+Hilbert--Schmidt norm at most $\eps^d$, and Cauchy--Schwarz bounds
+half the mean absolute kernel by $\eps^d/2$.
+The chain rule gives $I(L;Z\mid J)=I(L;Z)-I(L;J)\le I(L;Z)$.
+By Jensen's inequality the mean log likelihood ratio under the joint
+law is at most the log of the mean likelihood ratio. The latter
+mean is the product-law mean of $(1+f_{LZ})^2$, at most
+$1+\eps^{2d}$.
+\end{proof}
+
+Repetition can increase the discrete relative cell error. For
+Gaussian blocks, independent repetition instead gives a direct sum
+of covariance matrices up to permutation, preserving the operator
+norm distance from identity. The conditional mutual information
+multiplies by $r$ since the conditional likelihood ratios multiply.

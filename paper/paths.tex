@@ -1,0 +1,111 @@
+\section{Finite quotients can be tested along paths}\label{sec:paths}
+
+We fix the group problem shared by Parts II and III, then build
+the graph for positive laws and Gaussian blocks.
+
+\begin{theorem}[Bridson--Wilton, from Slobodskoi]\label{thm:bw}
+There is a fixed finite presentation $G=\langle A\mid\mathcal R\rangle$
+for which the set
+\[
+ \mathcal S_G=\{w:\text{some homomorphism }\phi:G\to Q,\ 
+                 Q\text{ finite},\ \phi(w)\ne1\}
+\]
+is computably enumerable and undecidable.
+\end{theorem}
+\begin{proof}
+This is \cite[Theorem~2.1, p.~5]{BW}, deduced there from
+Slobodskoi's work~\cite{Slobodskoi}. An element is nontrivial in
+the profinite completion precisely when one of its coordinates in
+a finite quotient is nontrivial. A homomorphism as above can be
+restricted to its image as codomain. Free reduction of the input
+word is effective.
+\end{proof}
+
+\begin{corollary}\label{cor:representation}
+The complement of $\mathcal S_G$ is not c.e. A word belongs to
+$\mathcal S_G$ exactly when some finite-dimensional orthogonal
+representation of $G$ over $\R$ sends it to a nonidentity map.
+\end{corollary}
+\begin{proof}
+Two enumerations would decide membership. A finite quotient acts by
+left translation in its real permutation representation, which is
+faithful. Conversely the image of $G$ in an orthogonal group is a
+finitely generated linear group. By Mal'cev's residual finiteness
+theorem~\cite[Introduction and \S3]{Nica}, any nonidentity element
+of that image survives in a finite quotient. Compose the maps.
+\end{proof}
+
+\subsection{A finite complex with a useful subdivision}
+
+\begin{lemma}[A complex for the fixed presentation]\label{lem:complex}
+For the group of \Tref{thm:bw} there exist a connected finite simplicial
+complex $K$ of dimension at most two, a base vertex $c_0$ in its
+barycentric subdivision $\operatorname{sd}K$, and based edge loops
+representing the generators under an isomorphism
+$G\simeq\pi_1(\operatorname{sd}K,c_0)$.
+The edge-path relations are insertion or deletion of stays and
+reversals, and replacement of two sides of a triangle by the third
+or conversely.
+\end{lemma}
+\begin{proof}
+For the finite simplicial realization see the construction from a
+presentation in Babenko, Balacheff and Bulteau
+\cite[proof of Proposition~2.1, pp.~10--11]{BBB}.
+Barycentric subdivision preserves the underlying space. We use the
+edge-path description of the fundamental group, recalled for example
+in~\cite[\S5, p.~18]{LSS}. In that description replacing an intermediate
+vertex across two incident triangles decomposes into triangle moves,
+and a single triangle move is such a replacement followed by deletion
+of a stay.
+
+Under the isomorphism choose a based edge loop for each generator.
+Since the presentation is fixed, the complex and this finite list
+of loops can be fixed once. Only the loop for the input word varies.
+\end{proof}
+
+The $f$ nonempty faces of $K$ are the
+vertices of $\operatorname{sd}K$. Call them types and write $a\sim b$
+when comparable by inclusion, allowing equality. A triangle is a
+chain. Concatenating the fixed generator paths and their reverses gives
+a computable loop
+\[
+              c_0,c_1,\ldots,c_m=c_0,\qquad m\ge2 .
+\]
+Pad with stays as needed, including for the empty word. Its length
+is at most $2+\ell |w|$, where $\ell$ is the maximum generator path
+length. For paths $\pi,\sigma$ with matching endpoints, $\pi\sigma$ traverses
+$\pi$ first. The corresponding matrices multiply in written order,
+acting from the terminal space back to the initial space.
+
+\begin{lemma}[Four steps]\label{lem:four}
+Every closed four-step walk of comparable types is null-homotopic.
+\end{lemma}
+\begin{proof}
+Stays and reversals reduce the claim to triangles. A diagonal between
+comparable opposite vertices splits the walk into two triangles.
+Otherwise inclusions must alternate, since two in the same direction
+give a diagonal. If the lower faces are $a,c$ and the upper faces
+$b,d$, then $a\cup c$ is a nonempty face contained in both $b,d$.
+It is comparable to all four vertices. The four triangles through
+this face fill the walk, with degenerate moves allowed.
+\end{proof}
+
+\subsection{The graph of the premises}
+
+\begin{definition}[Layered graph]\label{def:graph}
+In every layer $0,\ldots,m$ take three left and three right copies
+of each type. Two vertices are adjacent if they lie on opposite
+sides, their types are comparable and their layers differ by at most
+one. Use one variable per vertex. For every length-two path $i,j,k$
+with $i\ne k$ impose
+\begin{equation}\label{eq:graph}
+                         i\ind k\mid j ,
+\end{equation}
+once up to reversal. These are the graph premises.
+\end{definition}
+
+The bipartition makes $j$ the only possible middle on its unordered
+triple. Each vertex has at least three neighbors and has a distinct
+twin with exactly the same neighbors, by varying its copy index.
+These two features will separate the common part of the edge maps
+from directions visible on only one edge.

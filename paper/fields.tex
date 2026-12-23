@@ -1,0 +1,139 @@
+\section{One failed independence determines a subfield}\label{sec:fields}
+
+Use two copies of \Sref{sec:add} with first index $i=1,2$. Define
+$J_p=\{1,\ldots,(p-1)/2\}\setminus\{2\}$. Add the premises
+\begin{equation}\label{eq:cross}
+ (X_1,X_2)\ind(Y_1,Y_2),\qquad D_{1,j}\ind D_{2,j}\quad(j\in J_p).
+\end{equation}
+The target is $D_{1,2}\ind D_{2,2}$. This specifies the entire rule
+after applying \Pref{prop:collapse}. Within one copy the group labels
+are consistent across all $j$. The two copies may have different
+groups $V_1,V_2$, with no assumption on their relative sizes.
+
+\subsection{A test at a single frequency}
+
+Write $V=V_1\times V_2$ and let $\mu,\nu$ be the respective laws
+of the two pairs in the first premise of~\eqref{eq:cross}.
+For $\zeta=\exp(2\pi\mathrm{i}/p)$ and $a\in V^*=\operatorname{Hom}_{\F_p}
+(V,\F_p)$, use the convention
+\[
+            \widehat\mu(a)=\sum_{x\in V}\mu(x)\zeta^{a(x)} .
+\]
+Exponents may be lifted to integers in any way.
+
+\begin{lemma}[Output test]\label{lem:fourier}
+The coordinates of $(D_{1,j},D_{2,j})$ are independent exactly when
+\begin{equation}\label{eq:fourier}
+            \widehat\mu(a)\widehat\nu(ja)=0
+                  \quad\text{for every nonzero }a\in V^* .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \Lref{lem:iterate} the pair is a sum of the first input and $j$
+times the second. The independence of the inputs gives the product in
+\eqref{eq:fourier} as its Fourier coefficient. Its individual marginals
+are uniform, so independence means uniformity on $V$. In particular
+frequencies supported on just one factor vanish automatically.
+
+For $v\in V$, the sum of $\zeta^{a(v)}$ over $a\in V^*$ equals $|V|$
+at zero and vanishes elsewhere by summing in a coordinate where $v$
+is nonzero. Multiplying each Fourier coefficient by $\zeta^{-a(x)}$,
+summing over $a$ and dividing by $|V|$ therefore recovers the mass
+at $x$. This proves the criterion, including the case of a trivial
+factor.
+\end{proof}
+
+\begin{proposition}[Field obstruction]\label{prop:field}
+Every finite counterexample $P$ to the translated rule satisfies
+$\zeta+\zeta^{-1}\in L(P)$.
+\end{proposition}
+\begin{proof}
+Pass to the logical variables by \Pref{prop:collapse} and label them
+using Lemmas~\ref{lem:cube} and~\ref{lem:iterate}. The masses of
+$\mu,\nu$ belong to $L=L(P)$ since taking marginals and relabeling
+only groups cells into finite sums. By the failed target and
+\Lref{lem:fourier} there is a nonzero $a$ with
+\[
+                 \widehat\mu(a)\ne0,\qquad \widehat\nu(2a)\ne0.
+\]
+The extension $L(\zeta)/L$ is Galois, being the splitting field of
+the separable polynomial $1+t+\cdots+t^{p-1}$. Each automorphism
+$\sigma$ sends $\zeta$ to $\zeta^b$ for $b\in\F_p^\times$. Applying it
+to the second coefficient gives
+\[
+              \widehat\nu(2ba)=\sigma(\widehat\nu(2a))\ne0 .
+\]
+We retain the original nonzero $\widehat\mu(a)$, at the original
+frequency. Because $\nu$ is real, $\widehat\nu(-2ba)$ is nonzero too.
+Let $j$ represent $\{\pm 2b\}$ in $\{1,\ldots,(p-1)/2\}$.
+If $j\ne2$, the corresponding premise in~\eqref{eq:cross}
+contradicts \Lref{lem:fourier}. Thus $2b=\pm2$ and $b=\pm1$.
+Every automorphism fixes $\zeta+\zeta^{-1}$, proving the claim.
+\end{proof}
+
+\subsection{The bound on the field is attained}
+
+\begin{proposition}[An explicit table]\label{prop:example}
+There is a counterexample with $p$ states per attribute and $p^6$
+supported cells, all with masses in $K_p$. At $p=5$ its $j=1$
+output table is constant $1/25$ and each diagonal entry for $j=2$
+is $9/200$.
+\end{proposition}
+\begin{proof}
+Take $V_1=V_2=\F_p$. Draw the $X$-pair and $Y$-pair independently
+with respective masses $m_1$ and $m_2$, where
+\begin{equation}\label{eq:witness}
+          m_k(u,v)=\frac1{p^2}
+          \left(1+\frac12\cos\frac{2\pi k(u-v)}p\right).
+\end{equation}
+These masses are positive and sum to $1/p$ in each row and column
+by the geometric sum. Take $Z_1,Z_2$ independent uniform and
+independent of both input pairs. Use the formulas of \Sref{sec:add}
+and duplicate the letters. Each base choice gives one distinct row
+of mass $m_1(x_1,x_2)m_2(y_1,y_2)/p^2$. All other cells have mass
+zero. To see field membership, take $c=\zeta+\zeta^{-1}$.
+The quantities $c_j=\zeta^j+\zeta^{-j}$ satisfy
+$c_0=2$, $c_1=c$, and $c_{j+1}=c c_j-c_{j-1}$, so every cosine
+in~\eqref{eq:witness} lies in $\Q(c)$.
+
+Within a copy the three inputs have the independent uniform law,
+so \Lref{lem:iterate} gives all its premises. The expansion
+\[
+ m_k(u,v)=p^{-2}\bigl(1+\tfrac14\zeta^{k(u-v)}
+                              +\tfrac14\zeta^{-k(u-v)}\bigr)
+\]
+has just two nonzero frequencies away from zero, $\pm k(1,-1)$,
+each with coefficient $1/4$. In the product of \Lref{lem:fourier},
+the first factor therefore requires $a=\pm(1,-1)$ and the second
+requires $ja=\pm2(1,-1)$. The only exceptional nonzero multipliers
+are $2,-2$. Neither occurs in $J_p$ and the target fails. At $j=2$
+the two surviving coefficients are $1/16$. Fourier inversion on
+a diagonal cell gives $p^{-2}(1+2/16)=9/(8p^2)$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of \Tref{thm:field}]
+Propositions~\ref{prop:field} and~\ref{prop:example} give the two
+directions of the field assertion. The two copies and duplication
+give the stated number of attributes, and \Lref{lem:elementary}
+gives elementary syntax. For the degree, translate the polynomial
+$1+t+\cdots+t^{p-1}$ by $t\mapsto 1+t$. It is monic, reduces to
+$t^{p-1}$ modulo $p$, and has constant term $p$. Eisenstein's
+criterion gives irreducibility. Adjoining the nonreal number $\zeta$
+to $\Q(c)$ has degree two by $t^2-ct+1=0$. Hence
+$[K_p:\Q]=(p-1)/2$. For $p=5$, dividing the cyclotomic equation
+by $\zeta^2$ gives $c^2+c-1=0$ and $K_5=\Q(\sqrt5)$.
+\end{proof}
+
+For the five-state table, the 26 logical letters give 52 premises of
+the form~\eqref{eq:markov} when both directions are counted. There
+are 78 marginal instructions and 86 determinations, counting repeated
+instructions. The resulting 216 premises and the single failed target
+are checked directly in Appendix~\ref{sec:checks}. Splitting the
+premises gives $52\cdot50+78+2+3+86=2769$ elementary occurrences.
+The extra two come from splitting $(X,Y)\ind Z$ in both copies,
+and the extra three from splitting the two input pairs.
+At $p=7$ the separate power-basis check verifies all 103 marginal
+and 118 functional instructions before duplication and detects
+the failed target. The field
+obstruction concerns all finite models of this pattern, far beyond
+the table used to exhibit it.

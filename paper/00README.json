@@ -1,0 +1,65 @@
+{
+  "spec_version": 1,
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "anc/algebra.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/contraction.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/fields.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/five.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/joint.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/README.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reduction_common.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/relations.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/replay.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/semirings.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/squares.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/paths.py",
+      "usage": "ignore"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+\section{The pair maps extend to a strictly positive law}\label{sec:real}
+
+We give the extension argument separately from the choice of maps.
+\Lref{lem:extend} constructs a joint table from small centered
+kernels. \Pref{prop:matrix} explains when rescaling makes this possible.
+\Lref{lem:permutation} supplies rational data from a finite quotient.
+Together these results prove sufficiency in the reduction.
+
+\subsection{Correcting one triple at a time}
+
+\begin{lemma}[Simultaneous realization]\label{lem:extend}
+Fix $q\ge2$ and $0<\eps<1$. Give all $N$ variables the same
+uniform marginal on $q$ states. Let
+$T_{ij}=T_{ji}^*$ be maps on the centered spaces with norms at most
+$t$, extended by zero on constants. Suppose a list of $M$ conditional
+premises $i\ind k\mid j$ uses each unordered triple at most once and
+$T_{ik}=T_{ij}T_{jk}$ for each premise. Put $n_2=\binom N2$.
+If
+\begin{equation}\label{eq:small}
+             0<t<\frac{\eps}{q(1+n_2+2M)},
+\end{equation}
+there is a joint law under Assumption~\ref{as:near} with these pair
+operators and all these conditional independences. Rational matrices
+in value coordinates give rational probabilities.
+\end{lemma}
+\begin{proof}
+Write the action of the kernel relative to uniform measure as
+\[
+                (T_{ij}h)(x)=q^{-1}\sum_y f_{ij}(x,y)h(y).
+\]
+Both row and column means vanish. The adjoint transposes the kernel.
+For each premise put
+\[
+ g_{ijk}(x_i,x_j,x_k)
+    = f_{ij}(x_i,x_j)f_{jk}(x_j,x_k)-f_{ik}(x_i,x_k).
+\]
+Averaging in $j$ gives zero by the product of the operators. Averaging
+in $i$ or $k$ gives zero by centering. Use the following density
+relative to uniform product measure.
+\begin{equation}\label{eq:density}
+       \rho=1+\sum_{i<j}f_{ij}+\sum_{i\ind k\mid j} g_{ijk}.
+\end{equation}
+Every nonconstant term has mean zero. Every term mentioning a variable
+outside a retained marginal disappears when we integrate over that
+variable. The one-site densities are therefore one, and each pair
+density is $1+f_{ij}$. Integrating that pair density against a
+centered function gives the desired conditional expectation.
+On a specified triple only its own correction and its three pair
+terms remain. Its density is exactly
+\[
+           1+f_{ij}+f_{jk}+f_{ik}+g_{ijk}=(1+f_{ij})(1+f_{jk}).
+\]
+This proves the required conditional independence because the middle
+marginal is uniform. It explains why a second instruction on the same
+three names could cause a problem.
+
+For a state indicator $\one_x$, $\|\one_x\|_2=q^{-1/2}$. Hence
+\[
+ |f_{ij}(x,y)|=q^2|\langle\one_x,T_{ij}\one_y\rangle|
+                \le qt,\qquad
+ |g_{ijk}|\le(qt)^2+qt\le2qt .
+\]
+It follows that $|\rho-1|\le(n_2+2M)qt<\eps$. This proves strict
+positivity and normalization of $q^{-N}\rho$. Only rational arithmetic
+is involved if the value matrices are rational.
+\end{proof}
+
+\begin{definition}[Matrix witness]\label{def:matrix}
+For a list of marginal and single-middle premises and one marginal
+target on individual variables, a matrix witness consists of
+finite-dimensional real inner product spaces and maps $A_{ij}=A_{ji}^*$
+for distinct pairs. Marginal premises require zero, each conditional
+premise requires $A_{ik}=A_{ij}A_{jk}$, and the target requires a
+nonzero map.
+\end{definition}
+
+\begin{proposition}[Rescaling criterion]\label{prop:matrix}
+Consider a rule of the form in Definition~\ref{def:matrix}.
+Suppose the conditional premises use distinct unordered triples
+and positive integer weights
+$d_{ij}=d_{ji}$ exist on distinct pairs with
+$d_{ik}=d_{ij}+d_{jk}$ for each $i\ind k\mid j$. The following
+conditions are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item There is a finite discrete counterexample, allowing zero cells.
+\item There is a matrix witness.
+\item For every $0<\eps<1$ there is a real counterexample under
+Assumption~\ref{as:near}.
+\item For every $0<\eps<1$ there is a counterexample under the
+restricted Gaussian Assumption~\ref{as:gauss}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The first and fourth conditions imply the second by \Lref{lem:operators},
+and the third implies the first. Given a matrix witness, enlarge all
+spaces isometrically to a common dimension at least one, extending
+all maps by zero on the orthogonal complements. The products are
+unchanged on the original spaces. Multiply each map by $s^{d_{ij}}$
+with $0<s<1$. Weight additivity preserves all products, and the
+target stays nonzero. All norms tend to zero as $s\downarrow0$.
+
+For the discrete realization embed the spaces into a common centered
+uniform space of dimension $q-1$ large enough. Apply \Lref{lem:extend}
+for sufficiently small $s$. For the Gaussian realization put the
+rescaled maps in the off-diagonal blocks of $\Gamma$ and identities
+on the diagonal. If every off-diagonal norm is at most $\eta$, a
+block vector $z$ satisfies
+\[
+ |\langle z,(\Gamma-I)z\rangle|
+ \le \eta\sum_{i\ne j}\|z_i\|\|z_j\|
+ \le (N-1)\eta\sum_i\|z_i\|^2
+\]
+by $2ab\le a^2+b^2$. Choose $(N-1)\eta<\eps$. Symmetry then gives
+the bound in operator norm and positive definiteness. The Gaussian
+equivalence in \Lref{lem:operators} gives the actual premises.
+\end{proof}
+
+\subsection{A permutation witness}
+
+\begin{lemma}[Finite quotient suffices]\label{lem:permutation}
+If $\phi:G\to Q$ has finite image and $\phi(w)\ne1$, the rule of
+\Sref{sec:comparison} has a matrix witness with rational matrices.
+The weights in \Pref{prop:matrix} can be chosen so that both the
+discrete and Gaussian constructions give rational entries.
+\end{lemma}
+\begin{proof}
+Replace $Q$ by the image. Choose a path $\eta_a$ from $c_0$ to
+each type $a$, taking the empty path for $c_0$. Let $M_{ab}$ be the
+left regular permutation matrix on $\R^Q$ of
+\[
+                 \phi\bigl([\eta_a(a,b)\eta_b^{-1}]\bigr)
+                 \qquad(a\sim b).
+\]
+The labels of consecutive steps multiply after cancellation of the
+intermediate paths. A null-homotopic closed walk therefore has label
+one, and a reversed edge gives the transpose matrix. Put $M_{ab}$
+on a graph edge $ij$ of types $a,b$ and use the product through
+any middle for a distinct distance-two pair. Two such choices give
+the same matrix because their projections form a closed four-step
+walk, trivial by \Lref{lem:four}. On $A$ every step is a stay in type.
+On $B$ the type walk inserts $\max(c_{t-1},c_t)$ between each
+successive pair in the loop, where the maximum is by inclusion.
+This repeats one endpoint, a degenerate triangle move. The loop
+class is unchanged. Left regular matrices multiply in written
+order, so the two products are $I$ and $M(w)$, the matrix of
+$\phi(w)$.
+
+Let $h=1_Q$, $g=\phi(w)h\ne h$ and choose any $s\in Q$. The matrix
+unit $\pair{a}{b}$ sends basis vector $b$ to $a$ and kills the
+others. Set the initial and terminal maps of \Fref{fig:paths} to
+\[
+           \alpha=\pair{s}{g},\qquad \beta=\pair{h}{s},\qquad \gamma=\pair{s}{s}.
+\]
+Use successive products on the $L$-prefixes, then prescribe
+\[
+ T_{LR}=0,\quad T_{bR}=T_{bv}\beta,\quad
+ T_{bZ}=T_{bR}\gamma,\quad T_{LZ}=T_{Lb}T_{bZ}.
+\]
+Here the $T$'s denote formal maps. Indeed $\alpha I\beta=0$ whereas
+$\alpha M(w)\beta\gamma=\pair{s}{s}$. Thus both requirements for $L,R$ agree
+and the target is nonzero.
+
+For clarity, graph edges and distance-two pairs are disjoint classes
+by bipartiteness. The two lists of $L$-pairs share only $(L,u)$,
+assigned once. Only $A$ assigns $(L,v)$. The remaining pairs
+$(v,R),(R,Z),(b,R),(b,Z),(L,R),(L,Z)$ are distinct and new.
+Take adjoints on reversal and zero on all unspecified pairs.
+
+Give graph edges weight one and distance-two pairs weight two.
+Give $Lu,vR,RZ$ weight one, and each $L$-prefix pair weight one plus
+the prefix length. For $bR,bZ,LR,LZ$ use $2,3,2m+2,2m+3$ respectively.
+Unused pairs receive weight one. Each product adds the two weights,
+including the zero product for $LR$.
+
+For discrete variables take $q=2|Q|$ with states $(a,\pm)$ and
+embed the basis vector $a$ as the function supported on these two
+states with values $\pm\sqrt{q/2}$. This is a centered orthonormal
+family for the uniform inner product. The extension by zero of a matrix
+unit has entries $0,\pm1/2$ in value coordinates because the inner
+product uses the factor $1/q$. Thus a positive rational scale $t$
+with~\eqref{eq:small} gives rational kernels after multiplying each
+map by $t^{d_{ij}}$. All original maps have norm at most one.
+The target becomes $t^{2m+3}\pair{s}{s}$. For Gaussians use the
+original rational matrices on $\R^Q$ with a sufficiently small rational
+scale and apply the covariance argument of \Pref{prop:matrix}.
+\end{proof}
+
+\begin{corollary}[Coincidence on the constructed family]\label{cor:coincide}
+For the rules in \Sref{sec:comparison}, validity over all finite laws,
+positive laws, rational near-uniform laws and both Gaussian classes
+agrees with $w\notin\mathcal S_G$. The rule graphs have bounded pathwidth.
+\end{corollary}
+\begin{proof}
+Combine \Pref{prop:necessary} and \Lref{lem:permutation}. The rule can
+be written from the word without finding a quotient. Three consecutive
+layers together with $L,R,Z$, sliding from the start to the end, cover
+every statement and give contiguous occurrences. Each layer has $6f$
+vertices, so the bag size is at most $18f+3$. The computable inverse
+image of a c.e. validity set would be c.e., contrary to
+Corollary~\ref{cor:representation}.
+\end{proof}

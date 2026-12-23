@@ -1,0 +1,116 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Matúš’s rationality conjecture for discrete conditional independence is false},
+ pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep}
+\raggedbottom
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{assumption}{Assumption}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\ind}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\lat}{\operatorname{Lat}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\pair}[2]{|#1\rangle\langle #2|}
+\newcommand{\Tref}[1]{Theorem~\ref{#1}}
+\newcommand{\Lref}[1]{Lemma~\ref{#1}}
+\newcommand{\Pref}[1]{Proposition~\ref{#1}}
+\newcommand{\Sref}[1]{Section~\ref{#1}}
+\newcommand{\Fref}[1]{Figure~\ref{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rust}{HTML}{A44922}
+\definecolor{ink}{HTML}{1A3654}
+\tikzset{vertex/.style={circle,minimum size=8.5mm,inner sep=1pt,draw=ink,fill=ink!5,font=\small},
+ pair/.style={draw=sea,very thick}, flow/.style={draw=ink,thick,-{Stealth[length=2mm]}},
+ card/.style={rectangle,rounded corners=2pt,draw=ink!60,fill=ink!4,minimum height=9mm,
+ align=center,inner xsep=7pt,inner ysep=5pt,font=\small},
+ note/.style={font=\small,text=ink}, accent/.style={draw=rust,thick}}
+\title{Matúš’s rationality conjecture for discrete\\conditional independence is false\\[.3em]
+\small Forced probability fields and undecidability of implication}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{23 December 2026}
+\newcommand{\wout}{w_{\mathrm{out}}}
+\makeatletter
+\renewcommand{\@maketitle}{%
+ \begin{center}
+ {\LARGE\@title\par}\vskip .7em
+ {\large\lineskip .4em\begin{tabular}[t]{c}\@author\end{tabular}\par}
+ \vskip .3em{\large\@date\par}
+ \end{center}}
+\newcommand{\compactcontents}{%
+ \renewcommand{\l@part}[2]{\addvspace{3pt}\@dottedtocline{-1}{0em}{2em}{\bfseries ##1}{\bfseries ##2}}%
+ \renewcommand{\l@section}{\@dottedtocline{1}{0em}{2em}}%
+ \renewcommand{\tableofcontents}{\par\noindent{\large\bfseries\contentsname\par}\vskip 3pt%
+  \fontsize{9}{10.5}\selectfont\@starttoc{toc}}}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+Can every false rule of conditional independence be refuted by a finite distribution with rational probabilities? Matúš’s conjecture allows zero probabilities, and we show that it is false. A rule with one marginal conclusion fails on 52 five-state variables. In every finite counterexample to this rule, however large the alphabets, the joint probabilities generate a field containing the square root of five. The resulting independence structure has no strictly positive model. Sturmfels’s Bonus Problem for strictly positive tables of fixed shape remains open. We force and attain the maximal real subfield of the cyclotomic field of each prime conductor at least five. The proof recovers addition from independence. Encoding composition of linear maps gives undecidability of implication for strictly positive finite laws, even rational laws arbitrarily close to uniform in relative error per cell. The same rules work for nonsingular Gaussian blocks of unbounded dimension with covariance arbitrarily close to identity in operator norm. One family proves that valid rules cannot be computably enumerated over any positive multiplicatively cancellative commutative semiring. The same holds on finite databases for unary independence atoms and functional dependencies with at most two determining columns per dependency.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work. The authors take responsibility for every claim (see How this work was done).\\[3pt]
+Archive and programs: \href{https://doi.org/10.5281/zenodo.25583626}{doi:10.5281/zenodo.25583626}. This paper was first deposited there on \mbox{23~December~2026}.
+\end{center}
+\noindent{\small\textit{Keywords}\quad Conditional independence, rational realizability, finite quotients, database dependencies\par
+\noindent\textit{2020 MSC}\quad 60A05, 62R01, 03D35, 20F10, 68P15\par}
+\par\medskip
+{\small\compactcontents\tableofcontents}
+\clearpage
+\input{introduction}
+\input{setting}
+\input{results}
+\part{Independence forces a field of probabilities}
+\input{components}
+\input{addition}
+\input{fields}
+\part{Implication with full support}
+\input{paths}
+\input{squares}
+\input{comparison}
+\input{realization}
+\input{variants}
+\part{Implication on weighted and ordinary relations}
+\input{permutations}
+\input{semirings}
+\input{databases}
+\input{discussion}
+\appendix
+\input{checks}
+\clearpage
+\input{references}
+\end{document}

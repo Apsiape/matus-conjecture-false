@@ -1,0 +1,129 @@
+\section{Independences prescribe addition modulo a prime}\label{sec:add}
+
+We first recover a group law from six triples as in
+Li~\cite[Propositions~5--6]{Li}. We then force all the scalar multiples
+needed for Theorem~A using two descriptions of each successive sum.
+We work with logical letters until the last step of the construction.
+
+\begin{definition}[Latin triples]\label{def:lat}
+The instruction $\lat(U,V,W)$ consists of the three pairwise marginal
+independences and the three determinations of any one letter by the
+other two. In a probability law independence has its probabilistic
+meaning. On a set of rows it means product support.
+\end{definition}
+
+\begin{lemma}[Uniformity]\label{lem:uniform}
+In a finite probability law satisfying $\lat(U,V,W)$, the three
+observed ranges have equal size and the marginals are uniform. For
+each fixed value of any one letter the other two are matched by a
+bijection.
+\end{lemma}
+\begin{proof}
+At fixed $u$ every $v$ occurs and gives a unique $w$. Every $w$ occurs
+and gives a unique $v$. This proves the bijection, and the same holds
+at the other letters. If $v,w$ are matched at $u$, the two conditional
+probabilities given $u$ coincide. Independence from $U$ makes them
+the marginal probabilities of $v$ and $w$. Every $v,w$ pair occurs
+at some $u$, so these probabilities are all equal. Interchange the
+roles of the letters to obtain the last marginal.
+\end{proof}
+
+For one copy use the $5+2(p-1)$ letters
+\[
+          X,Y,Z,R,Q,\quad D_j,S_j\quad(1\le j<p).
+\]
+Require $X\ind Y$ and $(X,Y)\ind Z$, so every base triple occurs.
+Impose $\lat$ on each of the six triples
+\begin{equation}\label{eq:cube}
+\begin{array}{ccc}
+ (X,Y,D_1), &(Y,Z,Q), &(X,Z,R),\\
+ (D_1,Z,S_1), &(X,Q,S_1), &(R,Y,S_1).
+\end{array}
+\end{equation}
+
+\begin{lemma}[Abelian labeling]\label{lem:cube}
+There is a finite abelian group $V$ and a bijective labeling of
+each of these seven ranges by $V$ in which $X,Y,Z$ are independent
+uniform variables and
+\[
+ D_1=X+Y,\qquad Q=Y+Z,\qquad R=X+Z,\qquad S_1=X+Y+Z.
+\]
+\end{lemma}
+\begin{proof}
+By \Lref{lem:uniform} all seven ranges have the same size. The
+function $s(x,y,z)$ giving $S_1$ is bijective in each argument
+separately by the two rows of~\eqref{eq:cube}. Choose origins for
+the three inputs and call the output there $0$. Use the output set
+as the common label set, identifying each axis with it by varying
+that input alone. Thus $s(x,0,0)=x$, $s(0,y,0)=y$ and $s(0,0,z)=z$.
+
+Label each intermediate value by the output it gives when the missing
+input is $0$. This is bijective by the second row of~\eqref{eq:cube}.
+The three functions giving $D_1,Q,R$ are now
+\[
+ a(x,y)=s(x,y,0),\quad b(y,z)=s(0,y,z),\quad c(x,z)=s(x,0,z),
+\]
+each with two-sided identity $0$. The three factorizations of $s$ read
+\begin{equation}\label{eq:assoc}
+ s(x,y,z)=c(a(x,y),z)=a(x,b(y,z))=a(c(x,z),y).
+\end{equation}
+Indeed the outer map on $(D_1,Z)$ can be evaluated by taking $y=0$
+and varying $x$. The map on $(X,Q)$ can be evaluated at $z=0$, and
+the map on $(R,Y)$ at $z=0$. Indeed $a(x,0)=x$, $b(y,0)=y$ and $c(x,0)=x$.
+The three pairs of outer arguments then run through $(x,z)$,
+$(x,y)$ and $(x,y)$ respectively, each over the whole product.
+
+Taking $x=0$ in~\eqref{eq:assoc} gives
+$c(y,z)=b(y,z)=a(z,y)$. Taking $y=0$ gives $c(x,z)=a(x,z)$.
+The maps therefore agree and are commutative. The first two
+factorizations give associativity. Each translate is bijective, so
+the equation $a(x,y)=0$ has a solution for every $x$. This supplies
+inverses and proves the lemma.
+\end{proof}
+
+For each $2\le j<p$, impose the four instructions
+\begin{equation}\label{eq:iterate}
+\begin{aligned}
+ \lat(D_{j-1},Q,S_j), &\qquad S_{j-1}Y\to S_j,\\
+ \lat(X,Y,D_j),       &\qquad S_j Z\to D_j.
+\end{aligned}
+\end{equation}
+Close the list with the single determination
+\begin{equation}\label{eq:close}
+                         D_{p-1}Q\to R.
+\end{equation}
+
+\begin{lemma}[Scalar multiplication]\label{lem:iterate}
+The labeling extends so that $D_j=X+jY$ and $S_j=X+jY+Z$ for
+every $1\le j<p$. The group satisfies $pV=0$. Conversely independent
+uniform inputs in any finite $\F_p$-vector space with these output
+formulas satisfy all the one-copy instructions.
+\end{lemma}
+\begin{proof}
+Assume the formulas through $j-1$. Set $u=x+(j-1)y$ and $v=y+z$.
+The coordinates $u,v,y$ vary freely since they recover $x,z$ by
+subtraction. The two instructions for $S_j$ give functions with
+\[
+               S_j=f(u,v)=g(u+v-y,y).
+\]
+Taking $y=0$ shows that $f$ depends only on $u+v$, and at $v=0$
+the map $u\mapsto f(u,0)$ is bijective by the Latin condition.
+Relabeling by its inverse gives $S_j=u+v=x+jy+z$.
+Now $D_j$ depends on $x,y$ and also on $S_j,z$. Taking $z=0$ shows
+that it depends only on $x+jy$, and taking $y=0$ gives bijectivity
+in that sum. Previously assigned labels have stayed fixed.
+
+Finally keep $u=x+(p-1)y$ and $v=y+z$ fixed. By~\eqref{eq:close}
+the value $R=u+v-py$ cannot vary with $y$, so $py=0$ for every $y$.
+Scalar multiplication by repeated addition therefore makes $V$ an
+$\F_p$-vector space, possibly zero-dimensional.
+
+Conversely two independent uniform inputs and their sum form a Latin
+triple. In~\eqref{eq:cube} each intermediate sum is independent of the
+remaining input. In~\eqref{eq:iterate}, conditional on $Y$, the pair
+$(D_{j-1},Q)$ is product uniform by the free choices of $X,Z$, so
+it is also product uniform unconditionally. Its sum is $S_j$.
+The scalar $j$ is invertible, giving the Latin property of $(X,Y,D_j)$.
+The identities $S_j=S_{j-1}+Y$, $D_j=S_j-Z$ and $R=D_{p-1}+Q$
+give all remaining determinations.
+\end{proof}

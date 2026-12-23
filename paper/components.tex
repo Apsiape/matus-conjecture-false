@@ -1,0 +1,144 @@
+\section{Two attributes carry one common value}\label{sec:components}
+
+It is convenient to prescribe a function of two variables by writing
+$DE\to F$. This says that the input pair has a unique output on the
+support. The usual shorthand $F\ind F\mid DE$ repeats an attribute
+and is forbidden here. Instead we use two different attributes whose
+common information will supply the value of $F$. We give the argument
+for weights now, since the distinction between support and weight
+will matter again in Theorem~C.
+
+\begin{lemma}[Support and conditional weights]\label{lem:weights}
+Under Assumption~\ref{as:semi} with positivity and multiplicative
+cancellation, projection commutes with taking support. If the table satisfies
+$A\ind B\mid D$, then at each supported $d$ the support of
+$(A,B)$ is the product of its two conditional supports. Conditional weights may be
+computed in the semifield of fractions of $K$.
+\end{lemma}
+\begin{proof}
+A finite sum is nonzero exactly when one of its terms is nonzero.
+Thus a projected value has nonzero marginal exactly when a supported
+row projects to it. Neither side of~\eqref{eq:ci} can vanish if
+both factors on the right are nonzero, which gives the rectangle.
+For fractions, take pairs $(a,b)$ with $b\ne0$, identifying $(a,b)$
+and $(c,d)$ when $ad=bc$. Positivity gives $bd\ne0$ for nonzero
+denominators, so the common denominator for a sum is allowed.
+Cancellation gives transitivity and
+ensures the ordinary rules for sums and products are well defined.
+The map $a\mapsto(a,1)$ is injective and every nonzero fraction
+has the inverse $(b,a)$. This is the construction of
+Hannula~\cite[Lemma~1]{Hannula}.
+\end{proof}
+
+\begin{definition}[Component label]\label{def:comp}
+For each logical letter $D$ introduce distinct attributes $D_0,D_1$,
+reusing the same pair at every occurrence. The two vertex classes of
+a bipartite graph are their observed ranges. Its edges are the supported
+pairs. Write $[D]$ for the connected component of the edge in a row.
+For a list $U$ disjoint from this pair, write $M(D,U)$ for the two premises
+\begin{equation}\label{eq:markov}
+       D_0\ind U\mid D_1,\qquad D_1\ind U\mid D_0 .
+\end{equation}
+\end{definition}
+
+This is the support graph in the double Markov argument for a
+common part (compare Li~\cite[proof of Theorem~4]{LiBinary}).
+Either endpoint determines the component. In particular $[D]$ is a
+function of $D_0$ alone even though an edge need not be determined by
+its left endpoint.
+
+\begin{lemma}[Constancy on components]\label{lem:const}
+Under the hypotheses of \Lref{lem:weights}, $M(D,U)$ implies that
+the conditional weights of $U$ given either endpoint agree throughout
+each component. They equal the conditional weights given that component.
+\end{lemma}
+\begin{proof}
+Write $u,v$ for the endpoints of an edge and $z$ for a value of $U$.
+The two equations give
+\[
+       \frac{r(u,z)}{r(u)}
+       =\frac{r(u,v,z)}{r(u,v)}
+       =\frac{r(v,z)}{r(v)} .
+\]
+All denominators are nonzero. Following an edge path proves constancy,
+including the set of possible $z$. If the common ratio is $c_z$,
+sum $r(u,z)=r(u)c_z$ over the left vertices of the component and
+divide by their nonzero total.
+\end{proof}
+
+\begin{lemma}[Determination by two components]\label{lem:det}
+Under the hypotheses of \Lref{lem:weights}, for pairwise distinct
+letters $D,E,F$ the following five disjoint premises imply
+$[D][E]\to[F]$ on the support.
+\begin{equation}\label{eq:det}
+ F_0\ind F_1\mid D_0 E_0,\qquad
+ M(D,(E_0,F_0)),\qquad M(E,(D_0,F_0)).
+\end{equation}
+Conversely if the letters are literally duplicated in a table with
+$DE\to F$, the five premises hold.
+\end{lemma}
+\begin{proof}
+For fixed supported $d_0,e_0$, the possible $F$-pairs form a nonempty
+rectangle by \Lref{lem:weights}. All its edges are in one component.
+Denote that component by $\varphi(d_0,e_0)$. Choose a left endpoint
+$f_0$ of an edge in this rectangle. The pair $(E_0,F_0)$ lies outside
+the $D$-pair. Since $(e_0,f_0)$ has nonzero conditional weight at
+$d_0$, \Lref{lem:const} gives it the same nonzero weight at every
+left vertex $d'_0$ in this component of $D$. Thus $(d'_0,e_0,f_0)$
+occurs on the support. Now $(D_0,F_0)$ lies outside the $E$-pair.
+The same argument at $E$ keeps $(d'_0,f_0)$ possible at every
+$e'_0$ in the component of $e_0$ on the left. The new rectangle
+therefore contains an edge incident to $f_0$. Its component
+$\varphi(d'_0,e'_0)$ equals $\varphi(d_0,e_0)$, so
+$[F]=\psi([D],[E])$ on the support.
+
+For literal copies one endpoint fixes the other. Each equation
+in~\eqref{eq:markov} then reduces to identical products, or to zero on
+both sides. At supported inputs both copies of the output are constant,
+so the first premise in~\eqref{eq:det} holds for the same reason.
+\end{proof}
+
+\begin{proposition}[Translation for probability laws]\label{prop:collapse}
+Suppose the instructions are marginal independences of lists and
+determinations $DE\to F$ with $D,E,F$ pairwise distinct in each.
+Let the marginal target concern two distinct letters. For each $D$ impose $M(D,U_D)$, where $U_D$ lists
+all attributes outside its pair. Translate marginal statements using
+subscript zero, including the target. Translate $DE\to F$ using just
+$F_0\ind F_1\mid D_0E_0$.
+Literal duplication sends counterexamples to counterexamples. Taking
+components sends counterexamples back, with probability field contained
+in the original one.
+\end{proposition}
+\begin{proof}
+Marginalizing $U_D$ in~\eqref{eq:markov} gives every local condition
+needed in~\eqref{eq:det}. Thus all determinations descend. Marginal
+independences descend because applying a separate function to each of
+two independent lists preserves independence.
+
+For the target we need the reverse implication. Suppose
+$[D]\ind[E]$. By \Lref{lem:const}, the conditional law of $[E]$
+given $D_0$ depends only on $[D]$ and equals the law given $[D]$.
+It is therefore unconditional, so $D_0\ind[E]$. Applying the same
+lemma at $E$ gives that the law of $D_0$ given $E_0$ is the law
+given $[E]$, again unconditional. Thus $D_0\ind E_0$, proving that a
+failed target stays failed. Each new joint mass is a finite sum of
+old masses, hence belongs to the old field. This is where finiteness
+matters. Infinite sums of rational cell masses need not be rational.
+The converse by duplication follows from \Lref{lem:det} and preserves
+the original nonzero masses.
+\end{proof}
+
+\begin{lemma}[Elementary statements]\label{lem:elementary}
+For probability laws every disjoint CI statement is equivalent to a
+conjunction of elementary ones on the same names.
+\end{lemma}
+\begin{proof}
+Use symmetry and split $A\ind BC\mid D$ into $A\ind B\mid D$ and
+$A\ind C\mid BD$. In one direction sum out $C$ and condition further
+on supported $B,D$. In the other, at a supported $d$ and $b$ one has
+\[
+ P(a,b,c\mid d)=P(b\mid d)P(a\mid b,d)P(c\mid b,d)
+              =P(a\mid d)P(b,c\mid d).
+\]
+Unsupported $b$ give zeros on both sides. Iterate on the two lists.
+\end{proof}

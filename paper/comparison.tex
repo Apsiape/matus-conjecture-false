@@ -1,0 +1,95 @@
+\section{One marginal independence compares two paths}\label{sec:comparison}
+
+Choose paths $A=(a_0,\ldots,a_{2m})$ and $B=(b_0,\ldots,b_{2m})$
+with common left start $u$ in layer zero and common left end $v$ in
+layer $m$, both of type $c_0$. The left vertices of $A$ have constant
+type $c_0$, while those of $B$ follow $c_0,\ldots,c_m$. Each step
+from layer $t-1$ to $t$ goes through a right vertex in layer $t-1$
+of the larger of the two types. Use distinct interior copies on the
+two paths. Each path is simple, since its vertices on either side
+visit successive layers. Set $b=b_{2m-1}$.
+
+\begin{lemma}[Equal length]\label{lem:length}
+Write $P_A=T_{a_0a_1}\cdots T_{a_{2m-1}a_{2m}}$ and define $P_B$
+likewise. Both products vanish on $E_v^\perp$. Their restrictions
+to $E_v$ satisfy
+\[
+ P_A=D_u^m J_u^{-1}J_v,\qquad
+ P_B=D_u^m J_u^{-1} F(w)J_v .
+\]
+\end{lemma}
+\begin{proof}
+Group consecutive edges in pairs. The last such pair kills $E_v^\perp$
+by \Lref{lem:polar}. Each pair on the remaining space is
+$D_iU(i,k)$, and~\eqref{eq:cancel} moves all $m$ positive factors
+to the start. Inserting~\eqref{eq:ident} cancels successive $J$'s.
+The remaining $F$ products read a constant path and the given loop.
+\end{proof}
+
+Introduce fresh variables $L,R,Z$. Add the prefix premises
+\begin{equation}\label{eq:prefix}
+ \begin{aligned}
+ L\ind a_h\mid a_{h-1}&\qquad(1\le h\le2m),\\
+ L\ind b_h\mid b_{h-1}&\qquad(1\le h<2m).
+ \end{aligned}
+\end{equation}
+The terminal tests and the target are
+\begin{equation}\label{eq:probe}
+ \begin{gathered}
+ L\ind R\mid v,\quad L\ind R,\quad b\ind R\mid v,\quad
+ b\ind Z\mid R,\quad L\ind Z\mid b,\\
+                   \text{target}\qquad L\ind Z .
+ \end{gathered}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[vertex] (L) at (0,0) {$L$};
+\node[vertex] (u) at (2,0) {$u$};
+\node[vertex,minimum size=13mm] (a) at (6,1.15) {$a_{2m-1}$};
+\node[vertex] (b) at (6,-1.15) {$b$};
+\node[vertex] (v) at (8,0) {$v$};
+\node[vertex] (R) at (10,0) {$R$};
+\node[vertex] (Z) at (12,0) {$Z$};
+\draw[flow] (L)--node[above,note] {$\alpha$}(u);
+\draw[pair] (u)--node[above,sloped,note] {constant type} (a)--(v);
+\draw[accent] (u)--node[below,sloped,note] {word loop} (b);
+\draw[accent,dashed] (b)--(v);
+\draw[flow] (v)--node[above,note] {$\beta$} (R);
+\draw[flow] (R)--node[above,note] {$\gamma$} (Z);
+\draw[flow,draw=rust] (b.south) to[bend right=23] node[below=5pt,note] {$T_{bZ}=T_{bv}\beta\gamma$} (Z.south);
+\end{tikzpicture}
+\caption{Arrows indicate traversal. Operators act in reverse along each
+arrow. The upper prefix reaches
+$v$. The lower prefix stops at $b$. Its dashed edge enters through
+the separately prescribed $b,Z$ pair.}
+\label{fig:paths}
+\end{figure}
+
+\begin{proposition}[Necessity of a finite quotient]\label{prop:necessary}
+Every violation of this rule, over any finite law or any nonsingular
+Gaussian blocks, implies $w\in\mathcal S_G$.
+\end{proposition}
+\begin{proof}
+Let $\alpha=T_{Lu}$, $\beta=T_{vR}$, $\gamma=T_{RZ}$. Iterating
+\Lref{lem:operators} along the first line of~\eqref{eq:prefix}
+gives $T_{Lv}=\alpha P_A$. The second line gives $T_{Lb}$ through the
+penultimate vertex of $B$. By~\eqref{eq:probe},
+\[
+         0=T_{LR}=\alpha P_A\beta,\qquad
+         T_{LZ}=T_{Lb}T_{bZ}=T_{Lb}T_{bv}\beta\gamma=\alpha P_B\beta\gamma .
+\]
+If $F(w)=I$, \Lref{lem:length} gives $P_A=P_B$ on all of $H_v$,
+including the common kernel $E_v^\perp$. Hence
+$T_{LZ}=(\alpha P_A\beta)\gamma=0$. Thus failure implies $F(w)\ne I$ and
+Corollary~\ref{cor:representation} gives the required finite quotient.
+\end{proof}
+
+Stopping one step early is essential. Running both prefixes through
+$v$ would require $\alpha P_A=\alpha P_B$ before we test them. The paths have
+disjoint interiors, so their prefix triples are distinct. The four
+conditional triples in~\eqref{eq:probe} use $R$ or $Z$ and are
+distinct from one another and from the prefixes. The graph triples
+use none of $L,R,Z$. We now exploit this uniqueness to realize
+the required conditional laws.

@@ -1,0 +1,56 @@
+\section{Exact finite checks}\label{sec:checks}
+
+In \texttt{anc}, use Python~3.10 or later with its standard library.
+Tests use exact arithmetic and stop on a failed assertion.
+
+\small
+\begin{description}[leftmargin=0pt,labelwidth=0pt,labelsep=0pt,style=nextline,font=\normalfont\ttfamily,
+                    itemsep=3pt]
+\item[python -I -B five.py]
+The $p=5$ check uses numerator pairs in $\mathbb Z[\sqrt5]$ with
+denominator $10^6$. It tests all 216 listed premises on the 15,625
+supported rows, including missing combinations when taking marginal
+products. The target table has five diagonal numerators $45000$
+and ten of each of $38750\pm1250\sqrt5$.
+\item[python -I -B fields.py]
+A separate check uses powers of $c=2\cos(2\pi/p)$ modulo $c^2+c-1$
+or $c^3+c^2-2c-1$. Total weights are $16p^6$ in both cases.
+The disjoint rule at five and the logical rule at seven both fail.
+At seven all 103 marginal and 118 functional instructions hold.
+\item[python -I -B algebra.py]
+Convolution gives exactly $\pm2$ at primes $5,7,11,13,17,19$.
+Other checks cover binary ranks, permutation cosets and contraction.
+\item[python -I -B squares.py]
+On $K_{3,3}$, two enumerations of partial bijections of two labels
+agree on all $15535$ of $7^9$ assignments satisfying both square
+orientations. The counts at ranks zero, one and two are 13327, 2176 and 32.
+\item[python -I -B paths.py]
+The circle tests use 255 and 270 names. They check triple uniqueness
+and the layer bound for the moving construction. There are 16 further
+tests with stays and reversals.
+\item[python -I -B replay.py]
+On a six-step circle with quotient of order two and $t=2^{-27}$,
+partial permutations and four-state densities agree on 10811 and
+10846 nonzero pairs. The original test and the moving test with only conditional
+statements give target density minors $8t^{15}$ and $8t^{27}$ respectively.
+Only the closing step of the loop has a nonidentity label.
+\item[python -I -B joint.py]
+A separate seven-variable example tests~\eqref{eq:density} on all
+$6^7$ cells for two length-two branches with the prefix and terminal
+premises alone. All seven conditional tests pass. Deleting the
+three-variable terms breaks six.
+\item[python -I -B semirings.py]
+The five group evaluations give 350 to 843 disjoint premises with
+no failures and a failed target. Integer counts test the identities
+before mapping them to $K$. The largest bag in ten sample words has
+79 attributes. The empty word evaluates to the identity.
+\item[python -I -B relations.py]
+The regular binary representation of the symmetric group on three
+letters gives 262144 rows. A second calculation uses its action by
+conjugation on itself, recovering six cosets on 216 rows. Changing one
+output cell breaks twelve dependencies.
+\item[python -I -B contraction.py]
+Exhaustion of nonempty binary tables gives zero Boolean violations
+and 84 violations over the four-element semiring, 60 with full support.
+\end{description}
+\normalsize

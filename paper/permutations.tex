@@ -1,0 +1,159 @@
+\section{Partitions into bijections encode group products}\label{sec:perms}
+
+In this part arithmetic takes place on the support. A value of one
+column will specify a bijection between two other columns. The
+collection of these bijections will represent a single element of
+a quotient group. Evaluation at one base value proves the required surjectivity
+on both finite and infinite supports.
+
+\subsection{Equations for a word}
+
+\begin{lemma}[Product equations]\label{lem:products}
+A finite presentation and an input word $w$ can be expressed effectively as a
+list of equations $ts=u$ on symbols including $e$ and a distinct
+output symbol $\wout$. In any group, solutions are exactly evaluations
+of the presentation with the assigned intermediate products. In
+particular $w\in\mathcal S_G$ if and only if a finite group admits
+a solution with $\wout\ne e$.
+\end{lemma}
+\begin{proof}
+Use one symbol per generator and one formal inverse per generator.
+Add both inverse equations with product $e$. For a string of length
+at least two, multiply from the left, naming each proper prefix of
+length at least two by a fresh symbol. Use $e$ as the last result
+for a relator and $\wout$ for the input. For a one-letter input
+$r$ use $r\cdot e=\wout$, and for the empty word use $ee=\wout$.
+For relators of these lengths replace the result by $e$.
+Add $es=se=s$ for every symbol, including the new ones.
+
+In a group $ee=e$ fixes $e$ as identity. The inverse equations then
+fix the inverses and induction fixes the prefixes and final values.
+Thus the generator images satisfy the relators, giving a
+homomorphism from the presentation. In the other direction every
+homomorphism supplies these values. Taking the image of a finite
+solution gives a finite quotient.
+\end{proof}
+
+\begin{definition}[Support instructions]\label{def:support}
+Require full product support on three columns $X,Y,Z$. For every
+symbol $s$ introduce $A_s,B_s,C_s$ and require the three Latin
+triples in the support sense of Definition~\ref{def:lat},
+\begin{equation}\label{eq:three}
+             (X,Y,A_s),\qquad (Y,Z,B_s),\qquad (X,Z,C_s).
+\end{equation}
+For each $ts=u$ require
+\begin{equation}\label{eq:crossdet}
+                           A_sB_t\to C_u .
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Multiplication of partitions]\label{lem:mul}
+Each label of $A_s$ is the graph of a bijection from the observed
+range of $X$ to that of $Y$. Write $\cA_s$ for the set of these
+bijections, and write $\cB_t$ and $\cC_u$ for the sets
+of maps from $Y$ to $Z$ and from $X$ to $Z$, respectively. Under Definition~\ref{def:support},
+for every $ts=u$,
+\begin{equation}\label{eq:surject}
+ b\cA_s=\cC_u=\cB_t a
+ \qquad\text{for every } b\in\cB_t,\quad a\in\cA_s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix an $A_s$ value. Every $x$ occurs with it, and the two together
+fix $y$. Conversely every $y$ occurs and fixes $x$ with the label.
+The graphs partition $X\times Y$ because $XY\to A_s$ and every
+pair occurs. The same reasoning gives the other two partitions.
+
+Given $a,b$, the triples $(x,a(x),b(a(x)))$ all occur. In every
+such row the two labels are fixed and hence determine one $C_u$
+label by~\eqref{eq:crossdet}. Since $x$ ranges over its whole set,
+the corresponding map equals $ba$. This proves both inclusions
+into $\cC_u$.
+
+Fix one observed $x_0$. Evaluation at $x_0$ bijects $\cC_u$ with
+the range of $Z$, since its graphs partition $X\times Z$. For
+fixed $b$, the points $a(x_0)$ fill $Y$ as $a$ varies, so the
+values $b(a(x_0))$ fill $Z$ by surjectivity of $b$. Thus
+$b\cA_s=\cC_u$. For fixed $a$, evaluation of $\cB_t$ at $a(x_0)$
+likewise fills $Z$, giving $\cB_t a=\cC_u$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[vertex] (x) at (0,0) {$x$};
+\node[vertex] (y) at (4,1.55) {$y$};
+\node[vertex] (z) at (8,0) {$z$};
+\draw[flow] (x)--node[above,sloped,note] {$a\in\cA_s$} (y);
+\draw[flow] (y)--node[above,sloped,note] {$b\in\cB_t$} (z);
+\draw[flow,draw=sea] (x)--node[below=2pt,note] {$ba\in\cC_u$} (z);
+\end{tikzpicture}
+\caption{The equation $ts=u$. As $x$ varies, the first two labels
+are fixed. The dependency on those labels forces a single graph
+on the bottom edge.}
+\label{fig:compose}
+\end{figure}
+
+\begin{proposition}[A group from the labels]\label{prop:group}
+After identifying $X,Y,Z$ with a common range $\Omega$, the three
+sets of maps for each symbol coincide in a set $F_s$. There is a
+subgroup $H\le\Sym(\Omega)$ with $F_e=H$ such that each $F_s$ is
+a coset in $N_{\Sym(\Omega)}(H)/H$ and these cosets solve the
+product equations. The group obtained is finite on finite supports.
+If $F_{\wout}=H$ then $A_e$ and $A_{\wout}$ agree up to bijective relabeling.
+\end{proposition}
+\begin{proof}
+Choose $a_*\in\cA_e$ and $b_*\in\cB_e$. Use $X$ as $\Omega$,
+and identify $Y$ by $a_*^{-1}$ and $Z$ by
+$a_*^{-1}b_*^{-1}$. Thus both $\cA_e$ and $\cB_e$ contain
+the identity. In~\eqref{eq:surject} for $ee=e$, use the two
+identities to obtain $\cA_e=\cB_e=\cC_e=:H$. For every $h\in H$
+we have $hH=H$. This gives closure and also $hk=1$ for some
+$k\in H$, hence inverses.
+
+Using $b=1$ for $es=s$ gives $\cA_s=\cC_s$. Using $a=1$ for
+$se=s$ gives $\cB_s=\cC_s$. For $g\in F_s$ the other halves of
+these two equalities give $Hg=F_s=gH$. Thus $g$ normalizes $H$,
+meaning $gHg^{-1}=H$. By \Lref{lem:mul}, products of representatives
+for $t,s$ belong to $F_u$. This proves the quotient assertion,
+including finiteness if $\Omega$ is finite. Equality $F_{\wout}=H$ means
+the two partitions of $X\times Y$ into graphs coincide. Each graph
+has a unique label in each partition, proving the final assertion.
+\end{proof}
+
+\subsection{The reverse construction}
+
+\begin{lemma}[A table from a group action]\label{lem:affine}
+Given a solution in a group $Q$ with $\wout\ne e$, let $V$ be a vector
+space over $\F_2$ with a faithful linear action denoted by $P_s$
+on the evaluated symbols. On all rows $(x,y,z)\in V^3$ put
+\begin{equation}\label{eq:affine}
+       A_s=y-P_sx,\qquad B_s=z-P_sy,\qquad C_s=z-P_sx .
+\end{equation}
+The three triples in~\eqref{eq:three} and every $(A_s,B_t,C_u)$
+for $ts=u$ are Latin in the support sense. The FD $A_e\to A_{\wout}$
+fails. For finite $Q$ one can take $V$ finite and for countable
+$Q$ one can take $V$ countable.
+\end{lemma}
+\begin{proof}
+The three differences in~\eqref{eq:affine} use the device of Wang
+and the Boundless Research Team~\cite[\S4.2, Stage~2, pp.~4--5]{BR87}.
+Compare also Li's labels for endomorphisms~\cite[Propositions~15--16]{Li}.
+Here the order $ts$ means that $P_s$ acts first.
+
+Each $P_s$ is invertible, so any two entries in each of the first
+three triples determine the third and every pair occurs. Since
+$P_tP_s=P_u$,
+\[
+                          C_u=B_t+P_tA_s .
+\]
+For given $A_s,B_t$ one may freely choose $y$, then solve for $x,z$.
+The displayed equality is invertible in either argument and thus
+gives both other pair projections and determinations. On $y=x$
+the value $A_e$ vanishes while $A_{\wout}=(I-P_{\wout})x$ varies by faithfulness.
+
+The space $V=\F_2^{(Q)}$ of finitely supported functions on $Q$
+has the faithful action by left translation of basis elements.
+It is finite for finite $Q$ and countable for countable $Q$, since
+the finite subsets of a countable set are countable in number.
+\end{proof}

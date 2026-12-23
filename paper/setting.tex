@@ -1,0 +1,111 @@
+\section{Models and conventions}\label{sec:setting}
+
+\begin{definition}[Rules and structures]\label{def:rules}
+A rule consists of a finite list $\Sigma$ of premises and one target
+$\tau$ on a finite set of named attributes. We write
+$\Sigma\models_{\mathcal M}\tau$ if every model in $\mathcal M$
+satisfying the premises satisfies the target. A counterexample satisfies
+$\Sigma$ and violates $\tau$. In a CI statement $A\ind B\mid D$
+the three lists of distinct attributes are pairwise disjoint. We
+suppress $D$ if it is empty. A statement is elementary if $A,B$
+are singletons. A complete CI structure records exactly the true CI
+statements on the given names.
+\end{definition}
+
+\begin{assumption}[Finite probability tables]\label{as:law}
+A discrete law $P$ is a probability table on a product of finite
+nonempty sets. We may discard unused states. The alphabet sizes can
+vary across models and are absent from the input. We denote the
+field $\Q(P(x):x\text{ a cell})\subset\R$ by $L(P)$.
+Zero probabilities are allowed. In the strictly positive class every cell has positive probability.
+\end{assumption}
+
+Write $r(a,d)$ for the marginal of a table $r$ obtained by summing
+over all unmentioned attributes, and $r(*)$ for its total. For
+$D=\varnothing$ we take $r(d)=r(*)$. In a probability table the test
+for $A\ind B\mid D$ is
+\begin{equation}\label{eq:ci}
+ r(a,b,d)r(d)=r(a,d)r(b,d)\qquad\text{for all }a,b,d.
+\end{equation}
+At $r(d)>0$ division by $r(d)^2$ gives precisely the conditional
+product law. At an unsupported $d$ both sides vanish.
+
+\begin{assumption}[Near-uniform tables]\label{as:near}
+Fix $0<\eps<1$. In the near-uniform class all $N$ variables have a
+common alphabet of size $q\ge2$ and uniform individual marginals.
+Every cell satisfies
+\[
+                 |q^N P(x)-1|<\eps .
+\]
+We specify explicitly when the probabilities must also be rational.
+\end{assumption}
+
+\begin{assumption}[Gaussian vectors]\label{as:gauss}
+Each name denotes one block of a jointly nonsingular real Gaussian
+vector. The finite positive dimensions are unspecified. Independence
+is ordinary probabilistic independence, conditionally on the indicated
+blocks when present. In the restricted class the dimensions are equal,
+each diagonal block of the covariance matrix $\Gamma$ is the identity,
+and $\|\Gamma-I\|_{\op}<\eps$ in the Euclidean operator norm, for
+fixed $0<\eps<1$.
+\end{assumption}
+
+\begin{assumption}[Semiring weights]\label{as:semi}
+A semiring $K$ is commutative with $0\ne1$, and $0$ absorbs
+multiplication. A $K$-relation is a table of finite nonempty support
+with entries in $K$. Marginals use its addition, and CI means
+\eqref{eq:ci} in $K$~\cite[Definition~6]{Hannula}. We write
+$\models_K$ for this validity relation. Positivity means that
+$a+b=0$ forces $a=b=0$ and that $ab=0$ forces $a=0$ or $b=0$.
+Multiplicative cancellation means $ac=bc$ for $c\ne0$ implies $a=b$.
+For Theorem~C we assume both properties. We use $\N$ with zero.
+\end{assumption}
+
+A probability table is a normalized $\R_{\ge0}$-relation.
+Over $\mathbb B$ addition is disjunction and multiplication is
+conjunction, so the support determines the table.
+
+\begin{assumption}[Ordinary relations]\label{as:db}
+A relation is a nonempty set of rows on a finite schema with
+arbitrary column domains. We require finitely many rows for finite
+implication and allow infinite sets for unrestricted implication.
+The functional dependency (FD) $U\to V$ says that rows
+agreeing on $U$ agree on $V$. The independence atom (IA) $U\ind V$
+says that the projection onto $UV$ is the product of the two
+projections~\cite[pp.~10--11]{HKL}. An IA or FD is unary if each side is a single column.
+\end{assumption}
+
+\begin{definition}[Size of a rule]\label{def:width}
+Its graph joins two names when they occur together in any statement,
+including the target. A path decomposition is a sequence of sets of
+vertices, called bags, covering all vertices and edges, in which
+each vertex occurs in an interval of bags. Pathwidth minimizes the
+largest bag size minus one. Bandwidth minimizes the largest distance between adjacent
+vertices in a linear order. Repeated premises may be discarded.
+\end{definition}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lP{.58\linewidth}l@{}}
+\toprule
+Symbol & Meaning & Defined in\\
+\midrule
+$L(P),K_p$ & Probability field and required real cyclotomic subfield & \S\S\ref{sec:setting}--\ref{sec:results}\\
+$[D],M(D,U)$ & Component label and two conditional independences & \S\ref{sec:components}\\
+$\lat$ & Pairwise independence with all three determinations & \S\ref{sec:add}\\
+$G,w$ & Presented group and input word & \S\ref{sec:paths}\\
+$T_{ij},S_{ij}$ & Pair operator and its orthogonal part on a subspace & \S\ref{sec:squares}\\
+$P_A,P_B$ & Products along the two graph paths & \S\ref{sec:comparison}\\
+$\alpha,\beta,\gamma$ & Initial and terminal maps for the path comparison & \S\ref{sec:comparison}\\
+$\cA_s,\cB_s,\cC_s$ & Families of bijections, e.g.\ $a\in\cA_s$ labels one graph & \S\ref{sec:perms}\\
+$H,F_s$ & Identity subgroup and its cosets & \S\ref{sec:perms}\\
+$N_{\Sym(\Omega)}(H)$ & Normalizer $\{g\in\Sym(\Omega):gHg^{-1}=H\}$ & \S\ref{sec:perms}\\
+$\wout$ & Output symbol for the input word $w$ & \S\ref{sec:perms}\\
+\bottomrule
+\end{tabular}
+\caption{Notation. In products of maps, the rightmost map acts first.}
+\end{table}
+
+A set is computably enumerable (c.e.) if a program halts precisely
+on its members, and co-c.e.\ if its complement is c.e. A set with
+both properties is decidable by alternating the two procedures until one halts.

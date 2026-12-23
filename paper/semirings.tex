@@ -1,0 +1,152 @@
+\section{One reduction works over all the semirings in Theorem C}\label{sec:semi}
+
+For an arbitrary weighted relation the support calculation alone
+cannot show that a target independence holds. We will recover the
+missing weight information at one column. This makes the same
+reduction work even when distinct positive integers have the same
+image in the semiring.
+
+\subsection{Disjoint statements of bounded size}
+
+Use the product equations of \Lref{lem:products} and the
+support instructions of Definition~\ref{def:support}. Implement each
+logical letter, including $X,Y,Z$, by a pair as in
+Definition~\ref{def:comp}. Use the following translation.
+\begin{enumerate}[leftmargin=2em]
+\item For the base product impose $X_0\ind Y_0$ and
+$(X_0,Y_0)\ind Z_0$. For a required pair product between $D,E$
+impose $D_0\ind E_0$.
+\item For each determination $DE\to F$ impose the five
+premises of~\eqref{eq:det}, using only the two indicated local
+lists for the conditions $M$.
+\item Introduce one single attribute $T$. Impose
+\begin{equation}\label{eq:observe}
+               (A_e)_0\ind T,\qquad M(A_{\wout},T).
+\end{equation}
+Ask for $(A_{\wout})_0\ind T$.
+\end{enumerate}
+Here the subscript outside parentheses denotes the chosen endpoint.
+All lists in each statement are disjoint. At most four names occur
+at once, including at most two in the conditioning list.
+
+\begin{lemma}[Transfer through a partition]\label{lem:transfer}
+If the component labels $[A_e],[A_{\wout}]$ agree up to a bijection
+on every supported row, then~\eqref{eq:observe} gives the target
+for every positive multiplicatively cancellative $K$.
+\end{lemma}
+\begin{proof}
+Fix a component event $C$ and a value $z$ of $T$. Sum the first
+independence in~\eqref{eq:observe} over the left vertices of
+$A_e$ in $C$. This yields
+\[
+                    r(C,z)r(*)=r(C)r(z).
+\]
+The event is the same union of rows when described by $[A_{\wout}]$.
+By \Lref{lem:const} the ratio $r(u,z)/r(u)$ is a common value
+$c_z$ for all left vertices $u$ of $A_{\wout}$ in $C$. Summing gives
+$r(C,z)=r(C)c_z$. Since $r(C)\ne0$, cancellation in the semifield
+gives $c_z=r(z)/r(*)$. Multiplying through proves
+$r(u,z)r(*)=r(u)r(z)$ for every such $u$. Unsupported values
+give zero on both sides by positivity. The first summation used
+only marginal independence at $A_e$.
+\end{proof}
+
+\begin{lemma}[Unit weights]\label{lem:unit}
+A finite solution with $\wout\ne e$ supplies one support on which
+unit weights give a counterexample simultaneously for all $K$
+in Theorem~C.
+\end{lemma}
+\begin{proof}
+Take the finite vector space in \Lref{lem:affine}, or any finite
+faithful $\F_2$-linear representation, and duplicate all logical
+columns. Since the base columns retain $x,y,z$, the $n^3$ rows
+are distinct, where $n=|V|$. In each triple in~\eqref{eq:three}
+a single value occurs $n^2$ times and a pair occurs $n$ times.
+For the pair premises, $n^2n^2=n\,n^3$ verifies the integer
+identity. For the base product $(X,Y)\ind Z$ it is
+$n\,n^2=1\cdot n^3$. The homomorphism $\N\to K$ sends these
+identities to the corresponding identities of weights. All
+determinations hold on the support, so literal copies satisfy
+the local translation by \Lref{lem:det}.
+
+Choose a linear functional $\ell:V\to\F_2$ with
+$\ell(I-P_{\wout})\ne0$, possible by choosing a coordinate detecting
+a nonzero image. Put $T=\ell(A_{\wout})$. At fixed $A_e=y-x$,
+\[
+                     T=\ell(A_e)+\ell(I-P_{\wout})x .
+\]
+The two outputs occur equally often since $x$ ranges freely and
+translation by a vector on which the last functional is one
+exchanges the two fibers. Thus $(A_e)_0\ind T$ holds as a counting
+identity, and the literal copies give $M(A_{\wout},T)$. But $T$ is
+determined by $(A_{\wout})_0$ and takes both values. Pairing a supported
+label with the opposite bit gives a zero joint entry and a nonzero
+product of marginals by positivity, violating the target.
+\end{proof}
+
+\begin{proof}[Proof of \Tref{thm:semiring}]
+The first kind of premise gives full product support after projection
+to components by \Lref{lem:weights}. The second gives all the
+determinations by \Lref{lem:det}. Apply \Pref{prop:group} to
+these finite ranges. If $w\notin\mathcal S_G$ then the resulting
+solution has $F_{\wout}=H$, and \Lref{lem:transfer} proves validity.
+Conversely if $w\in\mathcal S_G$, Lemmas~\ref{lem:products}
+and~\ref{lem:unit} give a counterexample. This proves the claimed
+nonenumerability by Corollary~\ref{cor:representation}.
+
+For pathwidth, keep in every bag the base pairs, $T$, all attributes
+of the fixed presentation including its relator prefixes, and the
+attributes of the output symbol. The remaining symbols are proper
+prefixes of the input word. Add the attributes of two successive
+prefixes at a time, sliding from left to right. Use a single bag
+if there are fewer than two. Each product uses at most two consecutive
+prefixes, and each prefix occurs in a consecutive interval of bags.
+Each added symbol contributes only six attributes. This proves
+the uniform bound.
+\end{proof}
+
+\subsection{A separate question about idempotent addition}
+
+Hannula's displayed Proposition~21~\cite[p.~20:16]{Hannula}
+transfers validity from an additively idempotent $K$ to $\mathbb B$,
+since $0,1$ form a Boolean subsemiring. The preceding sentence gives
+the reverse direction, which fails in general. The Boundless Research
+Team~\cite{BR95} already refuted that converse with weak union over
+a three-element semiring. Our example uses contraction.
+Both examples have every cell nonzero.
+
+\begin{proposition}[Contraction]\label{prop:contraction}
+The rule
+\[
+                A\ind B,\quad A\ind C\mid B
+                       \quad\Longrightarrow\quad A\ind(B,C)
+\]
+is Boolean-valid and fails over a positive four-element semiring
+with idempotent addition.
+\end{proposition}
+\begin{proof}
+For a supported $a$ and a supported $(b,c)$ the first Boolean premise
+gives $(a,b)$, then the second gives $(a,b,c)$.
+For the counterexample take $0<d<h<1$, add by maximum and let
+$h^2=hd=d^2=d$, with zero absorbing and one the unit. Nonzero
+multiplication adds exponents of $h$ capped at two, hence is
+associative and commutative. Monotonicity in each input implies
+distributivity over maximum. Positivity holds, and $hh=hd$ shows
+failure of cancellation.
+
+For $B=0,1$ use the slices below, with rows $A$ and columns $C$.
+\[
+                r_0=\begin{pmatrix}1&1\\1&1\end{pmatrix},
+       \qquad   r_1=\begin{pmatrix}h&d\\d&h\end{pmatrix}.
+\]
+The total and both $A$-marginals are one. The $B$-marginals $1,h$
+are also the respective row maxima, giving $A\ind B$. In the
+second slice every row and column maximum is $h$, so both sides of
+the conditional equation are $d$ at every cell. In the first they
+are one. For the target at $(0,1,1)$ the product of marginals is
+$h$ and the cell times the total is $d$.
+\end{proof}
+
+The example lies outside the cancellation hypothesis of Theorem~C.
+It leaves the analogous transfer question with multiplicative
+cancellation untouched.

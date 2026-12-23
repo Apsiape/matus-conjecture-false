@@ -1,0 +1,76 @@
+\section{Finite database validity is not computably enumerable}\label{sec:db}
+
+We finish by replacing weighted equations with dependencies on rows.
+The proof uses only the product equations and the group extraction
+in \Sref{sec:perms}. The three base columns must vary freely
+together. Three pairwise independence atoms alone would allow,
+for example, the third column to be the sum of the first two.
+
+\begin{lemma}[Coding a product]\label{lem:tuple}
+The following dependencies on a fresh column $W$ ensure full
+product support on $X,Y,Z$.
+\begin{equation}\label{eq:tuple}
+       X\ind Y,\quad XY\to W,\quad W\to X,\quad W\to Y,\quad W\ind Z .
+\end{equation}
+Conversely a full product extends to a model by taking $W=(X,Y)$.
+\end{lemma}
+\begin{proof}
+Given any observed $x,y,z$, find a row on $x,y$ by the first atom.
+Its $W$ value occurs with $z$ by the last atom, and the two
+dependencies from $W$ force that row to have $x,y$. Conversely
+the pair code satisfies all three FDs and has every $z$ available.
+This is the tuple coding in~\cite[p.~23]{HKL}.
+\end{proof}
+
+For each symbol impose the three triples of~\eqref{eq:three}
+with all six support conditions per triple. For each equation
+$ts=u$ impose the whole Latin triple
+\begin{equation}\label{eq:dbtriple}
+                       \lat(A_s,B_t,C_u).
+\end{equation}
+Together with~\eqref{eq:tuple} these are the premises. Use the
+single unary target $A_e\to A_{\wout}$. All triples use distinct
+columns, even when two equation symbols agree, since the column
+families are different. For the extraction \Lref{lem:mul} uses
+only $A_sB_t\to C_u$ from~\eqref{eq:dbtriple}, even for infinite
+relations. We retain the full triples for symmetry.
+
+\begin{proposition}[Cardinality of counterexamples]\label{prop:dbiff}
+The rule fails on a finite relation exactly when the word survives
+in a finite group solution. It fails on some relation exactly when
+the word survives in a solution in some group, with no finiteness
+restriction. In the latter case a countable relation suffices.
+\end{proposition}
+\begin{proof}
+By \Lref{lem:tuple} all triples of base values occur. The Latin triples and product dependencies give the remaining
+hypotheses of \Pref{prop:group}. The extracted solution is finite if the relation is
+finite. If $F_{\wout}=H$, equality of the two graph partitions gives
+$A_e\to A_{\wout}$. Therefore any violation gives a solution with
+$\wout\ne e$ in the indicated class.
+
+Conversely replace the group of a solution by the subgroup generated
+by the generator images, which is at most countable. Apply
+\Lref{lem:affine} to this group and use $W=(X,Y)$. Every premise
+of~\eqref{eq:dbtriple} holds and the target fails. The resulting
+relation is finite for a finite group and at most countable
+otherwise. Relabeling each observed range injectively therefore
+suffices even with a fixed countably infinite domain per column.
+\end{proof}
+
+\begin{proof}[Proof of \Tref{thm:db}]
+Use the fixed presentation of \Tref{thm:bw} in the finite case.
+By \Pref{prop:dbiff} the inverse image of finite validity is
+the non-c.e. complement of $\mathcal S_G$. For unrestricted validity
+use instead a fixed finitely presented group with undecidable word
+problem, by the Novikov--Boone theorem~\cite{Boone} (see also~\cite[\S6.2]{Poonen}). A word
+is trivial under every evaluation exactly when it is trivial in
+the presented group, since the identity homomorphism is an allowed
+evaluation. Thus unrestricted validity would decide that word
+problem. The displayed dependencies have the asserted arities.
+\end{proof}
+
+The two choices of presentation matter. For unrestricted implication
+the countable group itself can witness a nonidentity word. Finite
+implication asks whether any finite quotient can do so. The latter
+step supplies the finite conclusion left open by the unrestricted
+reduction of~\cite{BR87}.

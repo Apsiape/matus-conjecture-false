@@ -1,0 +1,133 @@
+\section{Main results}\label{sec:results}
+
+\begin{mainthm}[Failure of rational realization]\label{thm:field}
+Under Assumption~\ref{as:law}, for every prime $p\ge5$ one can write
+a finite list of disjoint CI statements $\Sigma_p$ and a single
+marginal independence $\tau_p$ between two variables such that
+\[
+ \Sigma_p\not\models\tau_p,\qquad
+ P\models\Sigma_p,\ P\not\models\tau_p
+ \ \Longrightarrow\ K_p:=\Q(2\cos(2\pi/p))\subseteq L(P).
+\]
+There is a counterexample with $p$ states per variable and $L(P)=K_p$.
+The rule uses $4(5+2(p-1))$ variables, and its premises can be
+expanded into elementary statements. The degree of $K_p$ is $(p-1)/2$.
+\end{mainthm}
+
+\begin{corollary}\label{cor:rational}
+Some complete discrete CI structure on 52 variables has no finite rational
+realization. For validity on finite tables we have the strict inclusion
+\[
+ \{\text{valid rules over }\R_{\ge0}\}
+ \ \subsetneq\ \{\text{valid rules over }\Q_{\ge0}\}
+ \ =\ \{\text{valid rules over }\N\}.
+\]
+In particular the converse of Hannula's Theorem~20
+\cite[pp.~20:15--20:16]{Hannula} fails for both of the latter semirings.
+\end{corollary}
+\begin{proof}
+At $p=5$, every counterexample's field contains $K_5=\Q(\sqrt5)$
+and the five-state witness attains equality (\Sref{sec:fields}).
+Every realization of its complete structure must still violate the rule.
+A nonempty table of nonnegative
+rational weights normalizes to a rational distribution. Multiplying
+by a common denominator gives an integer table. Both operations
+preserve every truth value by homogeneity of~\eqref{eq:ci}. Thus
+the rule for five states separates the validity sets. The inclusion from real validity
+to rational validity follows by restricting the models.
+\end{proof}
+
+In Matúš's terminology take the full semimatroid of the witness,
+including the equal-index statements. It is p-representable by
+construction. Any representation preserves all distinct-index
+elementary premises obtained by \Lref{lem:elementary} and the
+absence of the elementary target. Recombining the premises gives
+a counterexample to the same rule. Thus the semimatroid is not
+rational. Even the distinct-index pattern has no rational point on
+the nonnegative tables of shape $(5,\ldots,5)$, or on any larger
+finite alphabets. Matúš~\cite[\S4]{Matus} observed that at least
+five variables are necessary. Our example uses 52. The minimum remains open.
+
+\begin{mainthm}[Full support and Gaussian blocks]\label{thm:positive}
+Validity is undecidable and not c.e. in each of the following classes.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Strictly positive tables under Assumption~\ref{as:law}.
+\item Rational tables under Assumption~\ref{as:near}, for every fixed $\eps$.
+\item Gaussian vectors under Assumption~\ref{as:gauss}, with or without
+its restrictions, for every fixed $\eps$.
+\end{enumerate}
+The moving construction of \S\ref{sec:moving} gives one computable
+family for all three classes. It has a marginal target, one marginal
+premise and otherwise only premises $i\ind k\mid j$ on distinct
+individual names, with each unordered triple used at most once.
+Its graphs have bounded bandwidth and each name occurs a bounded
+number of times. Validity here agrees with validity over all finite discrete laws.
+On this family Gaussian counterexamples can have rational covariance.
+\end{mainthm}
+
+The fixed-start construction in \Sref{sec:comparison} gives bounded
+pathwidth. \Sref{sec:variants} proves the stronger locality bounds
+by moving the start. It also treats purely conditional rules and
+distance from independence under exact premises.
+
+\begin{mainthm}[Semiring relations]\label{thm:semiring}
+For each fixed positive multiplicatively cancellative $K$ under
+Assumption~\ref{as:semi}, valid disjoint CI rules are not c.e.
+There is a common computable family with bounded pathwidth, at most
+four attributes per premise, at most two conditioning attributes,
+and a marginal target between two individual attributes. Each
+invalid member has a counterexample with all nonzero weights $1_K$.
+\end{mainthm}
+
+This precludes a sound and complete proof system with computably
+enumerable proofs. There is no requirement that operations or equality
+in $K$ be computable. The Boolean and nonnegative real cases were
+known~\cite[p.~20:2 and end of \S5.2]{Hannula}. The common family,
+locality bounds and unit-weight witnesses answer the general question
+in~\cite[\S7]{Hannula}.
+
+To see why $\N$ and $\Q_{\ge0}$ already follow from Li, start
+with a failure of his finite endomorphism implication
+\cite[Proposition~21]{Li}. The three inputs are independent uniform
+elements of a finite abelian group. The sum labels, difference
+labels and auxiliary variables are functions of those inputs
+\cite[Propositions~12 and~15; see also Propositions~16--19]{Li}. The resulting law is rational.
+The disjoint reduction cited on p.~11 of~\cite{Li} preserves this
+property. In the witness direction one takes literal copies for
+the pairs and their common parts~\cite[proof of Theorem~4,
+pp.~15--16]{LiBinary}. Clearing denominators preserves every
+equation and inequation in~\eqref{eq:ci}. In the other direction
+any such table normalizes to a real law. Thus the same reduction
+proves undecidability for both weight systems. Since finite integer
+counterexamples can be enumerated, validity is not c.e.\ for either.
+
+\begin{mainthm}[Dependencies on one relation]\label{thm:db}
+Under Assumption~\ref{as:db}, finite implication for FDs and unary IAs
+is undecidable and its valid instances are not c.e. Unrestricted
+implication is undecidable as well. In both cases each IA uses two
+distinct columns, each FD has at most two columns on the left and one
+on the right, and the target is a unary FD.
+\end{mainthm}
+
+The proofs of Theorems~A through~D conclude in
+Sections~\ref{sec:fields}, \ref{sec:variants}, \ref{sec:semi}
+and~\ref{sec:db}, respectively.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lP{.49\linewidth}P{.29\linewidth}@{}}
+\toprule
+Parameter & Role and where fixed & Dependence\\
+\midrule
+$p$ & Prime controlling the field, \S\ref{sec:add} & Chosen for Theorem A\\
+$\eps$ & Relative cell or covariance error, \S\ref{sec:setting} & Fixed before the input\\
+$f$ & Number of nonempty faces, \S\ref{sec:paths} & Fixed group complex\\
+$m$ & Length of a loop, \S\ref{sec:paths} & $m\le 2+\ell|w|$ for fixed $\ell$\\
+$q$ & Common alphabet size in \S\ref{sec:real} & Twice a quotient order\\
+$t$ & Scale for pair maps, \S\ref{sec:real} & Instance, quotient and $\eps$\\
+$\delta$ & Distance allowance, \S\ref{sec:variants} & Fixed before the input\\
+\bottomrule
+\end{tabular}
+\caption{Parameters of the constructions. The quotient order and scale
+are needed only to exhibit counterexamples.}
+\end{table}

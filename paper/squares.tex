@@ -1,0 +1,195 @@
+\section{Graph squares force orthogonal maps}\label{sec:squares}
+
+We derive operator identities from the premises and use both diagonals
+of each square. The key point of \Lref{lem:polar} is that an edge
+operator may be singular. Its orthogonal part will account for
+\emph{every} path product of length two with distinct ends.
+
+\begin{definition}[Pair operators]\label{def:operators}
+For discrete variables write $H_i=L^2_0(X_i;\R)$ for the real
+functions of mean zero on the observed states, with inner product
+given by the marginal law. Set
+\[
+          T_{ij}:H_j\longrightarrow H_i,\qquad
+          T_{ij}f=\E[f(X_j)\mid X_i]\qquad(i\ne j).
+\]
+For Gaussian blocks first whiten each block separately, subtracting
+its mean and multiplying by the inverse positive square root of its
+covariance. Take $H_i$ to be its Euclidean space and $T_{ij}$ the
+cross-covariance of the whitened blocks.
+\end{definition}
+
+\begin{lemma}[Composition]\label{lem:operators}
+In both models,
+\begin{equation}\label{eq:operator}
+ T_{ji}=T_{ij}^*,\qquad i\ind k\ \Longleftrightarrow\ T_{ik}=0,\qquad
+ i\ind k\mid j\ \Longrightarrow\ T_{ik}=T_{ij}T_{jk}.
+\end{equation}
+For Gaussian blocks the last implication is an equivalence.
+\end{lemma}
+\begin{proof}
+In the discrete case pair against $g(X_i)$ to get the joint expectation
+of $g(X_i)f(X_j)$ in either order. Testing centered indicators gives
+the second assertion, since those pairings are the differences
+$P(x_i,x_k)-P(x_i)P(x_k)$. Under the conditional premise the
+expectation of $f(X_k)$ given $X_i,X_j$ equals its conditional
+expectation given $X_j$. Conditioning again on $X_i$ proves the product.
+
+For Gaussians the separate invertible changes preserve all statements.
+Cross-covariances transpose on reversal and zero cross-covariance
+is equivalent to independence, by the Gaussian characteristic function.
+The residuals $X_i-T_{ij}X_j$ and $X_k-T_{kj}X_j$ are jointly
+independent of $X_j$ since their cross-covariances with it vanish.
+Their cross-covariance is $T_{ik}-T_{ij}T_{jk}$. Conditioned on
+$X_j$ they differ from the original pair only by translations.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[vertex] (i) at (0,1.05) {$i$};
+\node[vertex] (k) at (0,-1.05) {$i'$};
+\node[vertex] (j) at (3.6,1.05) {$j$};
+\node[vertex] (l) at (3.6,-1.05) {$l$};
+\draw[pair] (i)--(j) (k)--(l);
+\draw[accent] (i)--(l) (k)--(j);
+\node[note,anchor=east] at (-.65,0) {twins};
+\node[note,anchor=west,align=left] at (4.45,0)
+ {$T_{ji}T_{il}=T_{ji'}T_{i'l}$\\[6pt]
+  $T_{ij}T_{ji'}=T_{il}T_{li'}$};
+\end{tikzpicture}
+\caption{The two ways through a square. The equations compare paths
+between $j,l$ and between $i,i'$ respectively. Crossings of
+edges are not vertices.}
+\label{fig:square}
+\end{figure}
+
+\begin{lemma}[The common subspace]\label{lem:common}
+For neighbors $j$ of $i$ put $Q_{ij}=T_{ij}T_{ji}$. For any twin
+$i'$ of $i$ put $B_i=T_{ii'}T_{i'i}$. These definitions and the
+graph premises imply, for any two distinct neighbors $j,l$,
+\[
+                    Q_{ij}Q_{il}=B_i=Q_{il}Q_{ij}.
+\]
+In particular $B_i$ is independent of the choice of twin. On
+$E_i=\ran B_i$ all $Q_{ij}$ equal the same positive definite operator
+$D_i=B_i^{1/2}|_{E_i}$.
+\end{lemma}
+\begin{proof}
+By \Fref{fig:square} and~\eqref{eq:operator},
+\[
+ Q_{ij}Q_{il}=T_{ij}(T_{ji}T_{il})T_{li}
+             =T_{ij}T_{ji'}T_{i'l}T_{li}
+             =T_{ii'}T_{i'i}.
+\]
+Interchanging $j,l$ gives the reverse product. Simultaneously
+diagonalize the commuting positive semidefinite $Q_{ij}$. On any
+joint eigenvector their nonnegative eigenvalues $\lambda_j$ have
+all pair products equal to the eigenvalue $\lambda_*$ of $B_i$. If
+$\lambda_*=0$ at most one is positive. If $\lambda_*>0$ all are positive,
+and comparison using a third neighbor gives equality of any two.
+They must then equal $\sqrt{\lambda_*}$. The positive eigenspaces of $B_i$
+span its range.
+\end{proof}
+
+\begin{lemma}[Orthogonal part and two-step products]\label{lem:polar}
+Each edge $ij$ respects $E\oplus E^\perp$ at its two ends. There
+are orthogonal isomorphisms $S_{ij}:E_j\to E_i$ such that
+\[
+ S_{ji}=S_{ij}^{-1},\qquad
+ T_{ij}|_{E_j}=D_i^{1/2}S_{ij}=S_{ij}D_j^{1/2}.
+\]
+For $i,j,k$ as in~\eqref{eq:graph}, $T_{ik}$ has range $E_i$
+and kernel $E_k^\perp$. On $E_k$ it equals $D_iS_{ij}S_{jk}$,
+independently of $j$. The spaces may be zero-dimensional.
+\end{lemma}
+\begin{proof}
+Use a twin $j'$ of $j$. The preceding lemma gives
+\begin{align*}
+ B_iT_{ij}
+ &=Q_{ij}Q_{ij'}T_{ij}\\
+ &=T_{ij}(T_{ji}T_{ij'})(T_{j'i}T_{ij})
+   =T_{ij}T_{jj'}T_{j'j}=T_{ij}B_j .
+\end{align*}
+Thus $T_{ij}$ carries range to range and kernel to kernel. Its adjoint
+does too. For $t_{ij}=T_{ij}|_{E_j}$ we get
+$D_i^2t_{ij}=t_{ij}D_j^2$. A polynomial taking $\lambda^2$ to
+$\lambda^{-1}$ on the finite union of the two positive spectra of the
+$D$'s gives $D_i^{-1}t_{ij}=t_{ij}D_j^{-1}$.
+The same interpolation works for all real powers. Consequently
+$S_{ij}=D_i^{-1/2}t_{ij}$ satisfies
+\[
+ S_{ij}S_{ij}^*=D_i^{-1/2}D_iD_i^{-1/2}=I,\qquad
+ S_{ij}^*S_{ij}=t_{ij}^*t_{ij}D_j^{-1}=I .
+\]
+The formula for $S_{ji}$ follows by adjunction and interpolation.
+
+For the range assertion take the same twin $j'$ and use the equality
+of paths $j,k,j'$ and $j,i,j'$. Then
+\[
+ T_{ik}T_{ki}=T_{ij}T_{jk}T_{kj'}T_{j'i}
+             =T_{ij}T_{ji}T_{ij'}T_{j'i}=B_i .
+\]
+Here $T_{ik}$ uses $i,j,k$ and $T_{ki}$ uses $k,j',i$. Both paths
+are allowed because $i\ne k$ and $j'$ has the same neighbors as $j$.
+In reverse order the product equals $B_k$. In finite dimensions
+$\ran T_{ik}=\ran B_i$ and $\ker T_{ik}=\ker B_k$. Multiplying the
+two edge formulas on $E_k$ and moving the positive factors left
+gives the stated expression. Since $D_i$ is invertible there, the
+orthogonal product is independent of the middle.
+\end{proof}
+
+\subsection{Products depend only on the loop}
+
+For left vertices $i,k$ with a common right neighbor $j$, set
+$U(i,k)=S_{ij}S_{jk}$. For $k=i$ the two inverse maps give
+$U(i,i)=I$ directly, with no CI imposed at coincident endpoints.
+By \Lref{lem:polar},
+\begin{equation}\label{eq:cancel}
+ U(i,k)D_k=D_iU(i,k),\qquad U(i,k)U(k,h)=U(i,h)
+\end{equation}
+where the second identity holds when all three have one common
+neighbor. It follows by using that neighbor twice and cancelling
+the two inverse edge maps.
+
+\begin{lemma}[Identification across layers]\label{lem:layers}
+Choose a reference left vertex $r_{a,t}$ of each type $a$ in each
+layer $t$, and write $r_a=r_{a,0}$. The maps $F_{ab}=U(r_a,r_b)$
+for comparable types define a representation $F$ of $G$ on
+$E_{r_{c_0}}$ by products around based loops. There are isometries
+$J_i:E_i\to E_{r_a}$ onto the reference spaces, for $i$ of type $a$,
+such that for comparable types $a,b$ in equal or consecutive layers
+\begin{equation}\label{eq:ident}
+                       U(i,k)=J_i^{-1}F_{ab}J_k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a chain of three types, a right vertex of the largest type in
+layer zero is common to the three references. Thus~\eqref{eq:cancel}
+gives the triangle relation. Stays give identities and
+reversals give inverses. A path from $a$ to $b$ therefore gives
+a map $E_{r_b}\to E_{r_a}$ invariant under all three moves in
+\Lref{lem:complex}. With the written order of \Sref{sec:paths}
+this defines a contravariant functor on the edge-path groupoid.
+In particular $F(\pi\sigma)=F(\pi)F(\sigma)$ for based loops,
+giving a representation of $\pi_1(\operatorname{sd}K,c_0)\simeq G$.
+
+Start with $J_{r_a}=I$ and define
+\[
+ J_{r_{a,t+1}}=J_{r_{a,t}}U(r_{a,t},r_{a,t+1}),\qquad
+ J_i=J_{r_{a,t}}U(r_{a,t},i)
+\]
+for the remaining copies in layer $t$. For $a\sim b$ write
+$i_t=r_{a,t}$ and $k_t=r_{b,t}$. All four references at $t,t+1$
+share a right neighbor of the larger type at $t$. Hence
+\[
+ U(i_t,i_{t+1})\,U(i_{t+1},k_{t+1})\,U(k_{t+1},k_t)=U(i_t,k_t).
+\]
+Conjugating at the ends by $J_{i_t}$ and $J_{k_t}^{-1}$ proves
+inductively that $J_{i_t}U(i_t,k_t)J_{k_t}^{-1}=F_{ab}$.
+Omitting the last step in the displayed identity gives the
+consecutive-layer formula by the definition of $J_{k_{t+1}}$.
+Reversal handles the opposite order. All other copies share that
+same neighbor, so one further use of~\eqref{eq:cancel} at either
+end proves~\eqref{eq:ident}.
+\end{proof}

@@ -1,0 +1,260 @@
+\section{Introduction}\label{sec:intro}
+
+Matúš’s rationality conjecture for discrete conditional independence
+(CI) is false. With zero probabilities allowed, as in Matúš's
+statement, a rule on 52 variables fails at five states each but holds
+for every finite rational law. Adding states cannot help. This CI structure has no strictly positive model, so our example does not bear on Sturmfels's Bonus Problem for strictly positive tables with fixed state counts~\cite[\S5]{Sturmfels}, which remains open.
+
+A small perturbation preserves a failed independence, witnessed by
+a nonzero determinant. Can it preserve the equalities in the premises
+as well? A rational perturbation doing so would give a table of
+integer counts after clearing denominators. For our rule every
+counterexample's probability field contains $\Q(\sqrt5)$, and the
+five-state witness attains this field.
+
+Matúš~\cite[\S4, p.~275]{Matus} states the conjecture as follows.
+\begin{quote}
+\textbf{Conjecture.} Every p-representable semimatroid is rational.
+\end{quote}
+Here p means probabilistic. Matúš~\cite[\S\S1, 4]{Matus} requires
+only that the random vector take finitely many values. A semimatroid
+is p-representable if it records exactly the true statements
+$(ij\mid K)$ of such a vector, with $i,j$ outside $K$. Equal indices
+express functional dependence on $K$. It is rational if some
+representation uses a uniform finite probability space, equivalently
+if some representing law “takes only the rational values”.
+The state counts are unspecified~\cite[p.~3164]{OWR}.
+Boege~\cite[\S5, Remarks (3), p.~9]{Ingleton} gives the equivalent formulation.
+\begin{quote}
+“Whether every wrong CI inference rule can be refuted by a rational
+distribution is equivalent to [Mat99, Conjecture] and still open.”
+\end{quote}
+A rule with one conclusion is already a special case of an inference
+rule with a disjunction of conclusions. The paragraph after Corollary~\ref{cor:rational}
+gives the deduction directly for Matúš's full semimatroid.
+
+\subsection{The four results}
+
+The forced subfield can have arbitrarily high degree.\nopagebreak
+
+\smallskip\noindent
+\textbf{Theorem A (informal, p.~\pageref{thm:field}).}
+For each prime $p\ge5$, some false rule forces the probabilities of
+every finite counterexample to generate a field containing
+$\Q(2\cos(2\pi/p))$. A counterexample with exactly $p$ states per
+variable attains this field.
+
+\smallskip
+For positive laws, conditional expectations and Gaussian
+cross-covariances obey the same product equations.
+
+\smallskip\noindent
+\textbf{Theorem B (informal, p.~\pageref{thm:positive}).}
+Fix $0<\eps<1$ before the input. Implication is undecidable for
+strictly positive finite laws, even rational ones within relative
+error $\eps$ of uniform in every cell. The same rules work for
+nonsingular Gaussian blocks within $\eps$ of identity covariance
+in operator norm. Alphabet sizes and block dimensions are unbounded.
+
+\smallskip
+The Boolean and real cases of the next result were known
+\cite[p.~20:2 and \S5.2]{Hannula}.
+
+\smallskip\noindent
+\textbf{Theorem C (informal, p.~\pageref{thm:semiring}).}
+No algorithm enumerates exactly the valid CI rules on finite tables
+over a given positive multiplicatively cancellative commutative semiring.
+One family works throughout, with bounded pathwidth, at most four
+attributes per premise and unit-weight witnesses for every failure.
+
+\smallskip
+On ordinary relations we can use only functional dependencies and
+independence between individual columns.
+
+\smallskip\noindent
+\textbf{Theorem D (informal, p.~\pageref{thm:db}).}
+Finite validity is not computably enumerable even with at most two
+determining columns per dependency and a unary functional conclusion.
+Using a different fixed presentation, the construction also gives
+undecidability for unrestricted relations.
+
+\subsection{A calculation that detects dependence}
+
+In each of two copies, constraints force the values of certain variables
+to admit labels $X_i+jY_i$ in a vector space over $\F_p$. The statements
+themselves mention only independence. Require the input pair $(X_1,X_2)$
+to be independent of $(Y_1,Y_2)$. Dependence within each pair is allowed.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[card,minimum width=31mm] (x) at (0,1.0) {$(X_1,X_2)$\\law $\mu$};
+\node[card,minimum width=31mm] (y) at (0,-1.0) {$(Y_1,Y_2)$\\law $\nu$};
+\node[note] at (0,0) {$\ind$};
+\node[card,minimum width=46mm] (s) at (5.0,0)
+ {$(X_1+jY_1,X_2+jY_2)$\\$\widehat\mu(a)\widehat\nu(ja)$};
+\draw[flow] (x.east) -- ([yshift=3mm]s.west);
+\draw[flow] (y.east) -- node[below=3pt,note]{$\times j$} ([yshift=-3mm]s.west);
+\node[card,draw=sea,fill=sea!4,minimum width=36mm] (one) at (10.3,1)
+ {$p=5,\ j=1$\\mass at $(0,0)$ is $1/25$};
+\node[card,draw=rust,fill=rust!5,minimum width=36mm] (two) at (10.3,-1)
+ {$p=5,\ j=2$\\mass at $(0,0)$ is $9/200$};
+\draw[flow] ([yshift=3mm]s.east) -- (one.west);
+\draw[flow] ([yshift=-3mm]s.east) -- (two.west);
+\end{tikzpicture}
+\caption{The five-state counterexample. Both coordinates are uniform
+at either multiplier. The first output pair is independent. The excess
+of $1/200$ in one cell detects dependence in the second.}
+\label{fig:field}
+\end{figure}
+
+For $p=5$, require independence at $j=1$ and ask for it at $j=2$.
+At some nonzero frequency $a$, failure gives
+$\widehat\mu(a)\ne0$ and $\widehat\nu(2a)\ne0$.
+If the probabilities were rational, replacing a primitive fifth root
+of unity by its cube in the \emph{second} expression would give
+$\widehat\nu(a)\ne0$, since $2\cdot3=1$ modulo five. The first
+expression is still available at $a$. Their product contradicts the
+premise. The calculation works in any dimensions. \Fref{fig:field}
+shows the numbers for an explicit realization.
+
+The positive construction uses centered functions in place of
+group labels. Conditional independence of two endpoints given the
+middle forces the endpoint operator to be the product of the two
+edge operators. To recover the conditional laws, \Lref{lem:extend}
+adds a centered correction on each prescribed triple, leaving
+every pair marginal unchanged.
+
+\subsection{Related work and scope}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}P{.205\linewidth}P{.35\linewidth}P{.36\linewidth}@{}}
+\toprule
+Question & Earlier results & This paper\\
+\midrule
+Rational realization & Gaussian obstruction, Boege~\cite{OWR}. Discrete conjecture, Matúš~\cite{Matus}. &
+Discrete counterexamples with prescribed minimal fields (A).\\[4pt]
+Discrete implication & Undecidable for general laws, Li~\cite{Li} and Kühne and Yashfe~\cite{KY}. &
+Strict positivity and rational near-uniformity (B).\\[4pt]
+Gaussian implication & Decidable for specified dimensions by real algebra~\cite{Boege}. &
+Undecidable for unbounded blocks (B).\\[4pt]
+Weighted tables & Boolean and real undecidability~\cite{Herrmann,HerrmannCorr,Li,KY}. Transfer~\cite{Hannula}. &
+Strict inclusion for rational weights (A). One bounded-pathwidth family with unit weights (C).\\[4pt]
+Database implication & Unrestricted undecidability, Boundless Research~\cite{BR87}. &
+No enumeration algorithm for finite validity, even with unary independence (D).\\
+\bottomrule
+\end{tabular}
+\caption{The model restrictions that distinguish the implication problems.}
+\label{tab:landscape}
+\end{table}
+
+\paragraph{Rational realization.}
+Boege encodes projective incidences by minors of a covariance
+matrix. For each fixed finite real extension of $\Q$, some nonempty
+Gaussian CI model has no matrix over that extension
+\cite[Theorem~5, p.~3163]{OWR}. In the discrete case Sturmfels
+\cite[\S5, pp.~11--12]{Sturmfels} fixes the state counts and asks
+for a positive table with exactly the prescribed independences.
+With zeros allowed, Theorem~A excludes rational points for our
+exact pattern at all finite sizes, including five states each.
+
+\paragraph{Implication with full support.}
+Li's undecidability proof already gives disjoint statements
+\cite[Theorem~3 and p.~11]{Li}. It encodes endomorphisms of finite
+abelian groups. The six triples in \Lref{lem:cube} use his labeling
+\cite[Propositions~5--6]{Li}, with antecedents in the network of
+Dougherty, Freiling and Zeger~\cite[Definition~6 and Proposition~5]{DFZ}.
+Kühne and Yashfe~\cite[Corollary~1.6 and \S8]{KY} use repeated
+indices to express determinations. Their Theorem~4.4 gives finite support
+for representations of connected matroids of rank at least two. In a positive table,
+fixing other coordinates leaves every value possible, ruling out
+determination of a nonconstant variable.
+
+Li also treats one binary constraint~\cite[Corollary~5]{LiBinary}
+and implication from two Bayesian network structures
+\cite[Theorem~2]{LiBN}. Abo Khamis et al.~\cite[Theorem~8]{AKKNS}
+show that failures of general finite CI rules are computably enumerable. For Gaussian blocks
+of specified dimensions real algebra gives decidability
+\cite[Corollary~6.7]{Boege}. To our knowledge the strictly positive and
+unbounded Gaussian block results of Theorem~B, including their
+locality bounds, are new.
+
+\paragraph{Weights.}
+Hannula's transfer question~\cite[end of \S6, p.~20:16]{Hannula}
+concerns the converses of Theorem~20 and Proposition~21.
+Theorem~A answers the first for integer and rational weights.
+Wang and the Boundless Research Team~\cite[Theorem~3]{BR95}
+refuted the second by weak union.
+
+Over the Boolean semiring CI is an embedded multivalued dependency.
+Herrmann proved undecidability of finite implication
+\cite{Herrmann}, completing the elimination of functional dependencies
+in~\cite[Theorem~2]{HerrmannCorr}. Nonnegative real tables normalize
+to the laws of~\cite{Li,KY}. Hannula notes both undecidability results
+on p.~20:2 and nonenumerability at the end of \S5.2~\cite{Hannula}.
+Li's reduction also gives the integer and rational cases, as we
+detail after Theorem~C. The new point is uniformity over all the
+semirings in Hannula's question on decidability and axioms
+\cite[\S7]{Hannula}.
+
+\paragraph{Ordinary relations.}
+Hannula, Kontinen and Link~\cite[p.~23, Theorem~11 and the preceding
+paragraph]{HKL} exclude bounded inference arity in the finite case
+and ask about decidability immediately afterwards. Hirvonen
+\cite[p.~22]{Hirvonen} recalls the question. For unrestricted
+relations, Wang and the Boundless Research Team
+\cite[\S\S4.2, 5.1]{BR87} use a countable counterexample. Their one
+two-column independence side can already be made unary by the tuple
+coding of~\cite[p.~23]{HKL}. Theorem~D settles the finite question
+left open in~\cite[\S5.1]{BR87} by extracting a finite quotient
+from every finite counterexample in our reduction.
+
+\subsection{Organization and proof dependencies}
+
+All four proofs recover algebraic operations from independence statements and dependencies that never name those operations. The component translation of \Sref{sec:components} serves
+both the Fourier and Galois argument of Part~I and the weighted
+proof of Part~III (\Fref{fig:route}). To see how a determination
+$DE\to F$ survives, give each letter two attributes. At fixed
+$d_0,e_0$ the possible $F$-pairs form a rectangle in one support
+component. The pair $(E_0,F_0)$ lies outside the $D$-pair, so
+\Lref{lem:const} keeps $(e_0,f_0)$ possible when $d_0$ moves within
+its component. Moving $e_0$ next preserves the same $f_0$.
+Thus the two input components determine the output component.
+
+Parts~II and~III share the finite-quotient problem of Bridson
+and Wilton, derived from Slobodskoi's theorem. In Part~II we
+extract orthogonal maps from possibly singular operators and use
+Mal'cev's theorem to pass to a finite quotient. For the converse
+we realize all prescribed triples simultaneously. In Part~III we
+extract cosets from partitions into bijections. One evaluation
+argument works on finite and infinite supports. Novikov--Boone
+supplies the group for unrestricted implication.
+
+Sections~\ref{sec:setting} and~\ref{sec:results} give the models
+and statements.
+Appendix~\ref{sec:checks} gives exact checks of finite examples.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=figure}
+\centering
+\begin{tikzpicture}
+\node[card,minimum width=44mm] (comp) at (0,1.8) {Components (\S\ref{sec:components})\\and addition (\S\ref{sec:add})};
+\node[card,minimum width=40mm] (gal) at (5.3,1.8) {Fourier coefficients\\and conjugacy (\S\ref{sec:fields})};
+\node[card,minimum width=44mm] (word) at (0,0) {Finite quotients (\S\ref{sec:paths})\\or Novikov--Boone (D)};
+\node[card,minimum width=40mm] (orth) at (5.3,0) {Orthogonal maps\\(\S\S\ref{sec:squares}--\ref{sec:variants})};
+\node[card,minimum width=40mm] (perm) at (5.3,-1.8) {Cosets and relations\\(\S\S\ref{sec:perms}--\ref{sec:db})};
+\node[card,draw=sea,fill=sea!5,minimum width=32mm] (ta) at (10.1,1.8) {Probability field\\Theorem A};
+\node[card,draw=sea,fill=sea!5,minimum width=32mm] (tb) at (10.1,0) {Positive laws\\Theorem B};
+\node[card,draw=sea,fill=sea!5,minimum width=32mm] (tc) at (10.1,-1.8) {Relations\\Theorems C, D};
+\draw[flow] (comp)--(gal);\draw[flow] (gal)--(ta);
+\draw[flow] (word)--(orth);\draw[flow] (orth)--(tb);
+\draw[flow] (word.south) |- (perm.west);\draw[flow] (perm)--(tc);
+\draw[flow,dashed,draw=sea] (comp.west) -- ++(-.5,0) |- ([yshift=-10mm]perm.south) -- (perm.south);
+\end{tikzpicture}
+\caption{Proof dependencies. The dashed arrow carries the component
+translation to C. The finite-quotient problem supplies B, C and
+finite D. Unrestricted D uses a different presentation.}
+\label{fig:route}
+\end{minipage}\par
