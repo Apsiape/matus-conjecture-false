@@ -1,9 +1,12 @@
 \section{Introduction}\label{sec:intro}
 
 Matúš’s rationality conjecture for discrete conditional independence
-(CI) is false. With zero probabilities allowed, as in Matúš's
-statement, a rule on 52 variables fails at five states each but holds
-for every finite rational law. Adding states cannot help. This CI structure has no strictly positive model, so our example does not bear on Sturmfels's Bonus Problem for strictly positive tables with fixed state counts~\cite[\S5]{Sturmfels}, which remains open.
+(CI) is false. A rule fails on 52 five-state variables but holds for every
+finite rational law. Every counterexample has zero cells. For positive tables,
+Henriksson~\cite[Thm.~1]{Henriksson} answered Sturmfels's Bonus
+Problem~\cite[\S5]{Sturmfels} negatively at fixed state counts.
+Our companion paper~\cite[Thm.~A]{DM} gives positive examples
+that exclude rational points at all finite state counts.
 
 A small perturbation preserves a failed independence, witnessed by
 a nonzero determinant. Can it preserve the equalities in the premises
@@ -133,7 +136,7 @@ every pair marginal unchanged.
 \toprule
 Question & Earlier results & This paper\\
 \midrule
-Rational realization & Gaussian obstruction, Boege~\cite{OWR}. Discrete conjecture, Matúš~\cite{Matus}. &
+Rational realization & Gaussian obstruction, Boege~\cite{OWR}. Fixed format, Henriksson~\cite{Henriksson}. Matúš's conjecture~\cite{Matus}. &
 Discrete counterexamples with prescribed minimal fields (A).\\[4pt]
 Discrete implication & Undecidable for general laws, Li~\cite{Li} and Kühne and Yashfe~\cite{KY}. &
 Strict positivity and rational near-uniformity (B).\\[4pt]
@@ -153,11 +156,10 @@ No enumeration algorithm for finite validity, even with unary independence (D).\
 Boege encodes projective incidences by minors of a covariance
 matrix. For each fixed finite real extension of $\Q$, some nonempty
 Gaussian CI model has no matrix over that extension
-\cite[Theorem~5, p.~3163]{OWR}. In the discrete case Sturmfels
-\cite[\S5, pp.~11--12]{Sturmfels} fixes the state counts and asks
-for a positive table with exactly the prescribed independences.
-With zeros allowed, Theorem~A excludes rational points for our
-exact pattern at all finite sizes, including five states each.
+\cite[Theorem~5, p.~3163]{OWR}. Henriksson~\cite[Thm.~1]{Henriksson} uses projective
+incidences to force $\sqrt2$ for a strictly positive model on 23 binary
+variables. His proof uses the fixed dimension. Our five-state example forces $\sqrt5$ at all finite sizes
+and requires zero cells.
 
 \paragraph{Implication with full support.}
 Li's undecidability proof already gives disjoint statements
